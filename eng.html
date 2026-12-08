@@ -18,7 +18,6 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="ko_KR">
     <link rel="icon" href="./img/favicon.ico" type="image/x-icon">
-  </head>
   
   <style>
     html, body {
@@ -142,18 +141,21 @@
       src: url('./fonts/EBSHunminjeongeumR.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
+      font-display: swap;
     }
     @font-face {
       font-family: 'NotoSansKR-R';
       src: url('./fonts/NotoSansKR-Regular.otf') format('opentype');
       font-weight: normal;
       font-style: normal;
+      font-display: swap;
     }
     @font-face {
       font-family: 'NotoSansKR-M';
       src: url('./fonts/NotoSansKR-Medium.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
+      font-display: swap;
     }
     @media (max-width: 1080px) {
       html, body {
@@ -205,24 +207,100 @@
         display: inline;
       }
     }
+
+    /* ---- 반응형 보정 (2026-12) ---- */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { word-break: keep-all; overflow-wrap: break-word; }
+    h1, h2, h3, h4 { font-weight: normal; margin: 1em 0; }
+    h1.title0 { margin: 0; line-height: 1.3; }
+    .subtitle {
+      font-family: 'NotoSansKR-M', sans-serif;
+      font-size: 48px;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .lang-nav {
+      font-family: 'NotoSansKR-R', sans-serif;
+      font-size: 16px;
+      text-align: right;
+      padding: 14px 20px 0;
+    }
+    .lang-nav a { text-decoration: none; margin-left: 14px; opacity: 0.75; }
+    .lang-nav a[aria-current="page"] { opacity: 1; text-decoration: underline; }
+    /* 이미지: 고정 높이 대신 폭 기준으로 줄어들게 (데스크톱 크기는 그대로) */
+    .image-container img[class] {
+      height: auto !important;
+      max-width: 100%;
+      vertical-align: middle;
+    }
+    @media (max-width: 1080px) {
+      .text-container p { margin-left: 20px; margin-right: 20px; }
+      .title0 { font-size: clamp(44px, 13vw, 120px); }
+      .subtitle { font-size: clamp(22px, 6.5vw, 48px); }
+      .title1 { font-size: clamp(26px, 6.5vw, 50px); }
+      .title2 { font-size: clamp(22px, 5.5vw, 40px); }
+      .text-large { font-size: clamp(21px, 5.2vw, 30px); }
+      .text-medium, .highlight { font-size: clamp(18px, 4.6vw, 25px); }
+      .font-left, .font-center { font-size: 13px; }
+      table { width: calc(100% - 32px); }
+      td { padding: 12px; }
+      .image-container img[class] { margin: 4px 0; }
+    }
+    @media (max-width: 480px) {
+      html, body { font-size: 17px; }
+      .text-container p { margin-left: 4px; margin-right: 4px; }
+      .container { padding: 10px 14px; }
+    }
   </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Transmission Hangeul",
+      "alternateName": "트랜스미션 한글",
+      "url": "https://transmission-hangeul.space/eng.html",
+      "inLanguage": "en",
+      "image": "https://transmission-hangeul.space/img/38.jpg",
+      "dateCreated": "2024-11-16",
+      "description": "The world's first interstellar message designed to convey the Korean language and Hangeul to extraterrestrial intelligence, transmitted on November 16, 2024, the 50th anniversary of the Arecibo Message.",
+      "creator": {
+        "@type": "Person",
+        "name": "Jongkuk Won",
+        "alternateName": [
+          "우주여행자 언해피",
+          "Unhappy the Cosmic Traveler"
+        ],
+        "url": "https://unhappy-cosmictraveler.life/"
+      },
+      "contributor": {
+        "@type": "Organization",
+        "name": "National Science Museum of Korea"
+      }
+    }
+    </script>
+  </head>
   
   <body>
+    <nav class="lang-nav">
+      <a href="./">Home</a>
+      <a href="./kor.html" lang="ko">한국어</a>
+      <a href="./eng.html" lang="en" aria-current="page">English</a>
+    </nav>
+
+    <br>
     
-    <br><br>
-    
-    <p class="title0">트랜스미션 한글</p>
-    <font size="10" face="NotoSansKR-M">TRANSMISSION HANGEUL</font>
+    <h1 class="title0">트랜스미션 한글</h1>
+    <p class="subtitle">TRANSMISSION HANGEUL</p>
     
     <br><br><br><br>
     
     <div class="image-container">
-      <img class="img4 border1" src="./img/38.jpg">
+      <img class="img4 border1" src="./img/38.jpg" alt="Key visual of the Transmission Hangeul message data" width="2000" height="1125" style="width: 1067px" decoding="async">
     </div>
 
     <br>
 
-    <p class="title1">1. The First Interstellar Message Based on Korean and Hangeul</p>
+    <h2 class="title1">1. The First Interstellar Message Based on Korean and Hangeul</h2>
     <div class="container">
       <div class="text-container">
         <p>
@@ -238,16 +316,16 @@
     <br>
     
     <div class="image-container">
-      <img class="img0 border2" src="./img/00.jpg">
+      <img class="img0 border2" src="./img/00.jpg" alt="Key visual of the Transmission Hangeul message data" width="3000" height="4243" style="width: 566px" decoding="async">
     </div>
       
     <br><br>
     
-    <p class="title1">2. What Is Interstellar Messages?</p>
+    <h2 class="title1">2. What Is Interstellar Messages?</h2>
     <div class="container">
       <div class="text-container">
-        <p class="text-large">1) SETI and METI</p>
-        <p class="text-medium">① SETI: Search for Extra-Terrestrial Intelligence</p>
+        <h3 class="text-large">1) SETI and METI</h3>
+        <h4 class="text-medium">① SETI: Search for Extra-Terrestrial Intelligence</h4>
         <p>
           SETI, a branch of radio astronomy, aims to find evidence of extraterrestrial intelligence by attempting to capture artificial electromagnetic signals originating from distant space.
           <br><br>
@@ -258,8 +336,8 @@
 
     <div class="container">
       <div class="image-container">
-        <img class="img2" src="./img/01.jpg">
-        <img class="img2" src="./img/02.jpg">
+        <img class="img2" src="./img/01.jpg" alt="[Figure 1] In 1960, astronomer Frank Drake conducted Project Ozma, the first SETI program." width="1365" height="768" style="width: 533px" loading="lazy" decoding="async">
+        <img class="img2" src="./img/02.jpg" alt="[Figure 2] In 1961, Drake devised the Drake Equation, a formula used to estimate the number of extraterrestrial civilizations within our galaxy." width="1400" height="935" style="width: 449px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -274,7 +352,7 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img4" src="./img/03.jpg">
+        <img class="img4" src="./img/03.jpg" alt="[Figure 3] In 1974, Drake created the first modern interstellar message, the Arecibo Message, and transmitted it toward the Messier 13." width="1445" height="4570" style="width: 190px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -286,8 +364,8 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/04.jpg">
-        <img class="img1" src="./img/05.jpg">
+        <img class="img1" src="./img/04.jpg" alt="[Figure 4] The signals sent by the Voyager spacecraft to Earth demonstrate the characteristics of artificial electromagnetic signals arriving from distant space." width="1024" height="1653" style="width: 310px" loading="lazy" decoding="async">
+        <img class="img1" src="./img/05.jpg" alt="[Figure 5] The unusual electromagnetic signal BLC1, observed in 2019 from the direction of Proxima Centauri, was concluded to be caused by interference near Earth after further i…" width="1751" height="2617" style="width: 335px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -302,7 +380,7 @@
     
     <div class="container">
       <div class="text-container">
-        <p class="text-medium">② METI: Messaging to Extra-Terrestrial Intelligence</p>
+        <h4 class="text-medium">② METI: Messaging to Extra-Terrestrial Intelligence</h4>
         <p>
           METI, or Messaging to Extra-Terrestrial Intelligence, aims to develop and transmit interstellar messages. While SETI focuses on “listening,” METI focuses on “speaking” to the universe.
           <br><br>
@@ -315,8 +393,8 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img2" src="./img/06.jpg">
-        <img class="img2" src="./img/07.jpg">
+        <img class="img2" src="./img/06.jpg" alt="[Figure 6] METI International , led by Douglas Vakoch, is an interdisciplinary research organization where experts from various fields gather to focus on METI." width="3350" height="1892" style="width: 531px" loading="lazy" decoding="async">
+        <img class="img2" src="./img/07.jpg" alt="[Figure 7] Astronomer Alexander Zaitzev, who first proposed the name METI, was very proactive in raising awareness about the importance of sending messages into space." width="600" height="400" style="width: 450px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -331,7 +409,7 @@
 
     <div class="container">
       <div class="text-container">
-        <p class="text-large">2) Previous Interstellar Messages</p>
+        <h3 class="text-large">2) Previous Interstellar Messages</h3>
         <p>
           Over the past 50 years, humanity has sent messages into space in various forms. Some have been sent as digital data transmitted through radio signals, such as the Arecibo Message, while others have been sent as physical objects carried aboard space probes, such as the Voyager Golden Record. These efforts have been not only serious scientific attempts aimed at contacting extraterrestrial intelligence but also a process through which humanity reflects on itself and organizes its existence and culture into a cosmic narrative.
         </p>
@@ -340,12 +418,12 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img2" src="./img/08-1.jpg">
-        <img class="img2" src="./img/03.jpg">
-        <img class="img2" src="./img/08-3.jpg">
+        <img class="img2" src="./img/08-1.jpg" alt="[Figure 8] Interstellar messages have been sent into space over the past 50 years: Pioneer Plaque (1972) , Arecibo Message (1974) , Voyager Golden Record (1977) , Cosmic Call (19…" width="1205" height="811" style="width: 446px" loading="lazy" decoding="async">
+        <img class="img2" src="./img/03.jpg" alt="[Figure 8] Interstellar messages have been sent into space over the past 50 years: Pioneer Plaque (1972) , Arecibo Message (1974) , Voyager Golden Record (1977) , Cosmic Call (19…" width="1445" height="4570" style="width: 95px" loading="lazy" decoding="async">
+        <img class="img2" src="./img/08-3.jpg" alt="[Figure 8] Interstellar messages have been sent into space over the past 50 years: Pioneer Plaque (1972) , Arecibo Message (1974) , Voyager Golden Record (1977) , Cosmic Call (19…" width="2215" height="2215" style="width: 300px" loading="lazy" decoding="async">
         <br>
-        <img class="img2" src="./img/08-4.jpg">
-        <img class="img2" src="./img/08-5.jpg">
+        <img class="img2" src="./img/08-4.jpg" alt="[Figure 8] Interstellar messages have been sent into space over the past 50 years: Pioneer Plaque (1972) , Arecibo Message (1974) , Voyager Golden Record (1977) , Cosmic Call (19…" width="1524" height="1016" style="width: 450px" loading="lazy" decoding="async">
+        <img class="img2" src="./img/08-5.jpg" alt="[Figure 8] Interstellar messages have been sent into space over the past 50 years: Pioneer Plaque (1972) , Arecibo Message (1974) , Voyager Golden Record (1977) , Cosmic Call (19…" width="626" height="426" style="width: 441px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -366,7 +444,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/09-1.jpg">
+        <img class="img1" src="./img/09-1.jpg" alt="[Figure 9] Voyager Golden Record contains 116 images depicting humanity, greetings recorded in 55 languages, sounds of nature, and music from around the world." width="2048" height="1418" style="width: 722px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -378,7 +456,7 @@
 
     <div class="container">
       <div class="text-container">       
-        <p class="text-large">3) How to Design Interstellar Messages</p>
+        <h3 class="text-large">3) How to Design Interstellar Messages</h3>
         <p>
           The greatest challenge in designing a interstellar message is that we know nothing about extraterrestrial intelligence. Therefore, creating a interstellar message requires making minimal conditions about extraterrestrial intelligence. METI defines the conditions of the extraterrestrial intelligence the message aims to reach as follows and designs interstellar messages based on these criteria.
           <br><br>
@@ -397,7 +475,7 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img2" src="./img/10.jpg">
+        <img class="img2" src="./img/10.jpg" alt="[그림 10]" width="599" height="288" style="width: 624px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -411,7 +489,7 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/11.jpg">
+        <img class="img1" src="./img/11.jpg" alt="[Figure 11] In Carl Sagan’s novel Contact and its 1997 film adaptation, mathematics and science are presented as the only language of the universe." width="687" height="450" style="width: 763px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -423,10 +501,10 @@
   
     <br>
       
-    <p class="title1">3. A new interstellar message is needed!</p>
+    <h2 class="title1">3. A new interstellar message is needed!</h2>
     <div class="container">
       <div class="text-container">
-        <p class="text-large">1) How long can we communicate through mathematics?</p>    
+        <h3 class="text-large">1) How long can we communicate through mathematics?</h3>    
         <p>
           Cosmic Call, transmitted into space in 1999, expressed information using a language based on mathematics and science. This was because mathematics and science were regarded as the only “language of the universe.” Indeed, mathematics and science can be seen as forms of language and knowledge that may be understood across the universe. But how long can we communicate solely through the language of mathematics?
           <br><br>
@@ -439,7 +517,7 @@
         
         <div class="container">
           <div class="image-container">
-            <img class="img1" src="./img/12.jpg">
+            <img class="img1" src="./img/12.jpg" alt="[Figure 12] Cosmic Call, an interstellar message transmitted into space in 1999, expresses scientific information through the language of mathematics in a sophisticated way." width="1524" height="1016" style="width: 750px" loading="lazy" decoding="async">
           </div>
           <div class="text-container">
             <p class="font-left">
@@ -448,7 +526,7 @@
           </div>
         </div>
         
-        <p class="text-large">2) Why couldn't we create an interstellar message using human languages?</p>
+        <h3 class="text-large">2) Why couldn't we create an interstellar message using human languages?</h3>
         <p>
           Voyager Golden Record, sent into space in 1977, contains greetings recorded in 55 languages from around the world. Below is one of the greetings recorded in Arabic.
         </p>
@@ -465,7 +543,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3" src="./img/13.jpg">
+        <img class="img3" src="./img/13.jpg" alt="[Figure 13] Human language is closely connected to human biological characteristics and way of thinking. Additionally, humans acquire language through interaction with others." width="800" height="523" style="width: 612px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -477,7 +555,7 @@
     
     <div class="container">
       <div class="text-container">
-        <p class="text-large">3) Teen-Age Message: The First Attempt to Create a Visual Dictionary for Extraterrestrial Intelligence</p>
+        <h3 class="text-large">3) Teen-Age Message: The First Attempt to Create a Visual Dictionary for Extraterrestrial Intelligence</h3>
         <p>
           The Teen-Age Message created by Alexander Zaitsev is a interstellar message composed of various forms of data, including music, images, and text. What is particularly noteworthy among the data included in this message are the text message and the image data that explains the meaning of some words in the message. This heartfelt text message was written by teenagers from Russia and Ukraine who participated in the Teen-Age Message project. Looking back at the situation of the two countries over 20 years after the Teen-Age Message was transmitted to space, this message makes us reflect on the current state of humanity.
         </p>
@@ -530,7 +608,7 @@
           </td>
           <td>
             <div class="image-container">
-              <img class="img0" src="./img/14.jpg">
+              <img class="img0" src="./img/14.jpg" alt="[Figure 14] An illustrated dictionary explaining 12 words from the text message" width="76" height="904" style="width: 67px" loading="lazy" decoding="async">
             </div>
           </td>
         </tr>
@@ -556,7 +634,7 @@
     
     <div class="container">
       <div class="text-container">
-        <p class="text-large">4) Language Is the Beginning of Understanding</p>
+        <h3 class="text-large">4) Language Is the Beginning of Understanding</h3>
         <p>
           Despite the recognition that human languages may not be suitable for interstellar messages, our desire to send messages expressed in human language to the universe still seems hard to resist. Since the Voyager Golden Record, there have been several instances where people's written or voice messages were gathered and sent into space, but these messages were not accompanied by the clues needed to decipher their contents.
           <br><br>
@@ -567,7 +645,7 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img3" src="./img/15.jpg">
+        <img class="img3" src="./img/15.jpg" alt="[Figure 15] Ted Chiang's novel Story of Your Life (2002) and the film adaptation Arrival (2016) depict the effort of a linguist to understand the language of extraterrestrial int…" width="1888" height="858" style="width: 880px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -583,7 +661,7 @@
     </p>
     <div class="container">
       <div class="text-container">
-        <p class="text-large">1) What language should we choose?</p>    
+        <h3 class="text-large">1) What language should we choose?</h3>    
         <p>
           Transmission Hangeul is a kind of small dictionary that conveys basic information about human language to extraterrestrial intelligence, focusing on Korean and Hangeul, among the many languages of Earth. The reason for choosing Korean as the primary language of Transmission Hangeul is simply because it is the language that is most familiar to the creator of the message. In fact, the choice of language may not be that important. Although human languages appear to be different, they statistically share similar characteristics. Linguist Noam Chomsky referred to this as "universal grammar." The progress of translation technology based on the Large Language Model also demonstrates the universal properties inherent in human languages. This means that expanding an interstellar message built around any arbitrary language to other languages would not be a particularly difficult task.
         </p>
@@ -592,7 +670,7 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img3" src="./img/16.jpg">
+        <img class="img3" src="./img/16.jpg" alt="[Figure 16] Most human languages can be classified into groups called &quot;language families.&quot;" width="1689" height="740" style="width: 913px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -603,7 +681,7 @@
     
     <div class="container">
       <div class="text-container">
-        <p class="text-large">2) Features of Hangeul</p>    
+        <h3 class="text-large">2) Features of Hangeul</h3>    
         <p>
           Hangeul, the script primarily used to write the Korean language, has several distinctive features in terms of its form.
           <br><br>
@@ -618,7 +696,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/17.jpg">
+        <img class="img1" src="./img/17.jpg" alt="[Figure 17] The Structure of Hangeul The consonants of Hangeul were designed based on the shapes of human speech organs, while the vowels reflect the ideas of korean traditional…" width="2022" height="2022" style="width: 500px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -634,7 +712,7 @@
     
     <div class="container">
       <div class="text-container">
-        <p class="text-large">3) Korean and Hangeul Dictionary for Extraterrestrial Intelligence</p>
+        <h3 class="text-large">3) Korean and Hangeul Dictionary for Extraterrestrial Intelligence</h3>
         <p>
           Transmission hangeul conveys information by arranging characters, symbols, and images on a two-dimensional plane. This is a way of representing information based on human visual perception.
           <br><br>
@@ -649,7 +727,7 @@
 
     <div class="container">
       <div class="text-container">
-        <p class="text-large">4) Korean and Hangeul Dictionary for Extraterrestrial Intelligence</p>
+        <h3 class="text-large">4) Korean and Hangeul Dictionary for Extraterrestrial Intelligence</h3>
         <p>
           The entire data set of Transmission hangeul consists of 180 color images at a resolution of 3840×2160, commonly known as 4K. These images contain information on a total of 375 Korean words, including 239 nouns, 56 verbs, 36 adjectives, and 13 adverbs. They also contain information on the basic grammatical system of the Korean language, such as its sentence structure centered on the subject and predicate, ways of connecting multiple sentences, and the conversion of parts of speech and the conjugation of verbs.
         </p>
@@ -658,7 +736,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img0 border2" src="./img/18.jpg">
+        <img class="img0 border2" src="./img/18.jpg" alt="[Figure 18] Complete Image Data of Transmission Hangeul The image data of Transmission Hangeul consists of 180 color images, each with a resolution of 3840 x 2160 pixels, contain…" width="2500" height="2531" style="width: 790px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -673,7 +751,7 @@
     
     <div class="container">
       <div class="text-container"> 
-        <p class="text-medium">① First Section: Structure of the Data and Human way of Information Expression</p>
+        <h4 class="text-medium">① First Section: Structure of the Data and Human way of Information Expression</h4>
         <p>
           The first section of Transmission Hangeul informs the extraterrestrial intelligence that they have accurately reconstructed the received data into the color images and audio we intended, and introduces the human way of representing information through symbols, characters, and images on a two-dimensional plane.
         </p>
@@ -682,7 +760,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1 border1" src="./img/19.jpg">
+        <img class="img1 border1" src="./img/19.jpg" alt="[Figure 19] The First Section of Transmission Hangeul The first section of Transmission Hangeul demonstrates to extraterrestrial intelligence the structure of the data composing…" width="2500" height="2531" style="width: 494px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -699,8 +777,8 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/20-1.jpg">
-        <img class="img3 border1" src="./img/20-2.jpg">
+        <img class="img3 border1" src="./img/20-1.jpg" alt="[Figure 20] Forms of Color Image and Audio Data The color images are digital data composed of combinations of red (R), green (G), and blue (B), with brightness expressed in a tot…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/20-2.jpg" alt="[Figure 20] Forms of Color Image and Audio Data The color images are digital data composed of combinations of red (R), green (G), and blue (B), with brightness expressed in a tot…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -717,8 +795,8 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/21-1.jpg">
-        <img class="img3 border1" src="./img/21-2.jpg">
+        <img class="img3 border1" src="./img/21-1.jpg" alt="[Figure 21] Methods of Representing Numbers and Definitions of Physical Units Methods of representing numbers — decimal notation, arithmetic operations, exponents, and fractions…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/21-2.jpg" alt="[Figure 21] Methods of Representing Numbers and Definitions of Physical Units Methods of representing numbers — decimal notation, arithmetic operations, exponents, and fractions…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -735,7 +813,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/22.jpg">
+        <img class="img3 border1" src="./img/22.jpg" alt="[Figure 22] The Consonants, Vowels, and Syllabic Block Writing of Hangeul Hangeul forms individual characters by combining consonants and vowels." width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -750,7 +828,7 @@
 
     <div class="container">
       <div class="text-container"> 
-        <p class="text-medium">② Second Section: Nouns</p>
+        <h4 class="text-medium">② Second Section: Nouns</h4>
         <p>
           The second section of Transmission Hangeul explains the meanings of Korean nouns. These nouns are organized in a sequence, beginning with universal concepts that extraterrestrial intelligence and humans are likely to share, such as "universe", and gradually moving toward uniquely human concepts, such as "love." Words are paired with images to help extraterrestrial intelligence understand their meanings, resembling the way explaining words to children through pictures.
           <br><br>
@@ -761,7 +839,7 @@
 
     <div class="container">
       <div class="image-container">
-        <img class="img1 border1" src="./img/23.jpg">
+        <img class="img1 border1" src="./img/23.jpg" alt="[Figure 23] The Second Section of Transmission Hangeul The second section of Transmission Hangeul contains information about Korean noun vocabulary." width="2500" height="2531" style="width: 494px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -778,10 +856,10 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/24-1.jpg">
+        <img class="img3 border1" src="./img/24-1.jpg" alt="[Figure 24] Definition of the Observable Universe and the Position of the Solar System and Earth This section explains the meaning of the word &quot;universe&quot; through images represent…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/24-2.jpg">
-        <img class="img3 border1" src="./img/24-3.jpg">
+        <img class="img3 border1" src="./img/24-2.jpg" alt="[Figure 24] Definition of the Observable Universe and the Position of the Solar System and Earth This section explains the meaning of the word &quot;universe&quot; through images represent…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/24-3.jpg" alt="[Figure 24] Definition of the Observable Universe and the Position of the Solar System and Earth This section explains the meaning of the word &quot;universe&quot; through images represent…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -798,14 +876,14 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/25-1.jpg">
+        <img class="img3 border1" src="./img/25-1.jpg" alt="[Figure 25] Physical Characteristics and Natural Environment of Earth Earth is a beautiful planet where the sky, land, and sea harmoniously come together. (1/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/25-2.jpg">
-        <img class="img3 border1" src="./img/25-3.jpg">
+        <img class="img3 border1" src="./img/25-2.jpg" alt="[Figure 25] Physical Characteristics and Natural Environment of Earth Earth is a beautiful planet where the sky, land, and sea harmoniously come together. (2/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/25-3.jpg" alt="[Figure 25] Physical Characteristics and Natural Environment of Earth Earth is a beautiful planet where the sky, land, and sea harmoniously come together. (3/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img2 border1" src="./img/25-4.jpg">
-        <img class="img2 border1" src="./img/25-5.jpg">
-        <img class="img2 border1" src="./img/25-6.jpg">
+        <img class="img2 border1" src="./img/25-4.jpg" alt="[Figure 25] Physical Characteristics and Natural Environment of Earth Earth is a beautiful planet where the sky, land, and sea harmoniously come together. (4/6)" width="3000" height="1688" style="width: 533px" loading="lazy" decoding="async">
+        <img class="img2 border1" src="./img/25-5.jpg" alt="[Figure 25] Physical Characteristics and Natural Environment of Earth Earth is a beautiful planet where the sky, land, and sea harmoniously come together. (5/6)" width="3000" height="1688" style="width: 533px" loading="lazy" decoding="async">
+        <img class="img2 border1" src="./img/25-6.jpg" alt="[Figure 25] Physical Characteristics and Natural Environment of Earth Earth is a beautiful planet where the sky, land, and sea harmoniously come together. (6/6)" width="3000" height="1688" style="width: 533px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -822,10 +900,10 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/26-1.jpg">
-        <img class="img3 border1" src="./img/26-2.jpg">
+        <img class="img3 border1" src="./img/26-1.jpg" alt="[Figure 26] Diverse Lifeforms on Earth and the Cycling Ecosystem The diverse lifeforms on Earth coexist and live together in ecosystem. (1/3)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/26-2.jpg" alt="[Figure 26] Diverse Lifeforms on Earth and the Cycling Ecosystem The diverse lifeforms on Earth coexist and live together in ecosystem. (2/3)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/26-3.jpg">
+        <img class="img3 border1" src="./img/26-3.jpg" alt="[Figure 26] Diverse Lifeforms on Earth and the Cycling Ecosystem The diverse lifeforms on Earth coexist and live together in ecosystem. (3/3)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -842,15 +920,15 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/27-1.jpg">
+        <img class="img3 border1" src="./img/27-1.jpg" alt="[Figure 27] Diversity of Humans and Human Communication Using Visual and Auditory Senses There are various appearances of humans on Earth, and they primarily communicate using vi…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/27-2.jpg">
-        <img class="img3 border1" src="./img/27-3.jpg">
+        <img class="img3 border1" src="./img/27-2.jpg" alt="[Figure 27] Diversity of Humans and Human Communication Using Visual and Auditory Senses There are various appearances of humans on Earth, and they primarily communicate using vi…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/27-3.jpg" alt="[Figure 27] Diversity of Humans and Human Communication Using Visual and Auditory Senses There are various appearances of humans on Earth, and they primarily communicate using vi…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/27-4.jpg">
-        <img class="img3 border1" src="./img/27-5.jpg">
+        <img class="img3 border1" src="./img/27-4.jpg" alt="[Figure 27] Diversity of Humans and Human Communication Using Visual and Auditory Senses There are various appearances of humans on Earth, and they primarily communicate using vi…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/27-5.jpg" alt="[Figure 27] Diversity of Humans and Human Communication Using Visual and Auditory Senses There are various appearances of humans on Earth, and they primarily communicate using vi…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/27-6.jpg">
+        <img class="img3 border1" src="./img/27-6.jpg" alt="[Figure 27] Diversity of Humans and Human Communication Using Visual and Auditory Senses There are various appearances of humans on Earth, and they primarily communicate using vi…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -867,14 +945,14 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/28-1.jpg">
-        <img class="img3 border1" src="./img/28-2.jpg">
+        <img class="img3 border1" src="./img/28-1.jpg" alt="[Figure 28] Diverse Human Cultures and Arts A rich variety of clothing and food, religious practices, and the creation of works of art such as painting and music demonstrate the…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/28-2.jpg" alt="[Figure 28] Diverse Human Cultures and Arts A rich variety of clothing and food, religious practices, and the creation of works of art such as painting and music demonstrate the…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/28-3.jpg">
-        <img class="img3 border1" src="./img/28-4.jpg">
+        <img class="img3 border1" src="./img/28-3.jpg" alt="[Figure 28] Diverse Human Cultures and Arts A rich variety of clothing and food, religious practices, and the creation of works of art such as painting and music demonstrate the…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/28-4.jpg" alt="[Figure 28] Diverse Human Cultures and Arts A rich variety of clothing and food, religious practices, and the creation of works of art such as painting and music demonstrate the…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/28-5.jpg">
-        <img class="img3 border1" src="./img/28-6.jpg">
+        <img class="img3 border1" src="./img/28-5.jpg" alt="[Figure 28] Diverse Human Cultures and Arts A rich variety of clothing and food, religious practices, and the creation of works of art such as painting and music demonstrate the…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/28-6.jpg" alt="[Figure 28] Diverse Human Cultures and Arts A rich variety of clothing and food, religious practices, and the creation of works of art such as painting and music demonstrate the…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -891,13 +969,13 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/29-1.jpg">
-        <img class="img3 border1" src="./img/29-2.jpg">
+        <img class="img3 border1" src="./img/29-1.jpg" alt="[Figure 29] The Bright and Dark Sides of Human Civilization Human civilization has achieved remarkable progress in a short period, but at the same time, it still holds the potent…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/29-2.jpg" alt="[Figure 29] The Bright and Dark Sides of Human Civilization Human civilization has achieved remarkable progress in a short period, but at the same time, it still holds the potent…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/29-3.jpg">
-        <img class="img3 border1" src="./img/29-4.jpg">
+        <img class="img3 border1" src="./img/29-3.jpg" alt="[Figure 29] The Bright and Dark Sides of Human Civilization Human civilization has achieved remarkable progress in a short period, but at the same time, it still holds the potent…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/29-4.jpg" alt="[Figure 29] The Bright and Dark Sides of Human Civilization Human civilization has achieved remarkable progress in a short period, but at the same time, it still holds the potent…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/29-5.jpg">
+        <img class="img3 border1" src="./img/29-5.jpg" alt="[Figure 29] The Bright and Dark Sides of Human Civilization Human civilization has achieved remarkable progress in a short period, but at the same time, it still holds the potent…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -914,14 +992,14 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/30-1.jpg">
-        <img class="img3 border1" src="./img/30-2.jpg">
+        <img class="img3 border1" src="./img/30-1.jpg" alt="[Figure 30] The Strengths of Humanity The pursuit of knowledge, the continuous effort to overcome limitations, and the ability to help and cooperate with one another are strength…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/30-2.jpg" alt="[Figure 30] The Strengths of Humanity The pursuit of knowledge, the continuous effort to overcome limitations, and the ability to help and cooperate with one another are strength…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/30-3.jpg">
-        <img class="img3 border1" src="./img/30-4.jpg">
+        <img class="img3 border1" src="./img/30-3.jpg" alt="[Figure 30] The Strengths of Humanity The pursuit of knowledge, the continuous effort to overcome limitations, and the ability to help and cooperate with one another are strength…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/30-4.jpg" alt="[Figure 30] The Strengths of Humanity The pursuit of knowledge, the continuous effort to overcome limitations, and the ability to help and cooperate with one another are strength…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/30-5.jpg">
-        <img class="img3 border1" src="./img/30-6.jpg">
+        <img class="img3 border1" src="./img/30-5.jpg" alt="[Figure 30] The Strengths of Humanity The pursuit of knowledge, the continuous effort to overcome limitations, and the ability to help and cooperate with one another are strength…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/30-6.jpg" alt="[Figure 30] The Strengths of Humanity The pursuit of knowledge, the continuous effort to overcome limitations, and the ability to help and cooperate with one another are strength…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -938,8 +1016,8 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/31-1.jpg">
-        <img class="img3 border1" src="./img/31-2.jpg">
+        <img class="img3 border1" src="./img/31-1.jpg" alt="[Figure 31] Human Emotion: Loneliness Carl Sagan, through the phrase &quot;Pale Blue Dot,&quot; extended the human emotion of loneliness to all life in the universe. (1/2)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/31-2.jpg" alt="[Figure 31] Human Emotion: Loneliness Carl Sagan, through the phrase &quot;Pale Blue Dot,&quot; extended the human emotion of loneliness to all life in the universe. (2/2)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -956,8 +1034,8 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/33-1.jpg">
-        <img class="img3 border1" src="./img/33-2.jpg">
+        <img class="img3 border1" src="./img/33-1.jpg" alt="[Figure 32] Human Emotion: Love Love is one of the deepest and most universal of human emotions. Its most basic form arises from deeply intimate relationships, such as those betw…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/33-2.jpg" alt="[Figure 32] Human Emotion: Love Love is one of the deepest and most universal of human emotions. Its most basic form arises from deeply intimate relationships, such as those betw…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -972,7 +1050,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1 border1" src="./img/32.jpg">
+        <img class="img1 border1" src="./img/32.jpg" alt="[Figure 33] Human Life Humans are born, grow, age, and eventually meet death. This cycle of life may be one form of universal experience that humans and extraterrestrial intellig…" width="3000" height="1688" style="width: 889px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -987,7 +1065,7 @@
        
     <div class="container">
       <div class="text-container">
-        <p class="text-medium">③ Third Section: Verbs and Grammar</p>
+        <h4 class="text-medium">③ Third Section: Verbs and Grammar</h4>
         <p>
           The third section of Transmission Hangeul explains the meanings of Korean verbs, as well as the method of combining words to form a sentence, Korean grammar.
         </p>
@@ -996,7 +1074,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1 border1" src="./img/34.jpg">
+        <img class="img1 border1" src="./img/34.jpg" alt="[Figure 34] The Third Section of Transmission Hangeul The third section of Transmission Hangeul explains the meanings and verbs and Korean grammar to extraterrestrial intelligence." width="2500" height="2531" style="width: 494px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1013,7 +1091,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/35.jpg">
+        <img class="img3 border1" src="./img/35.jpg" alt="[Figure 35] 'Subject-Verb-Object' Structure Sentence A simple subject-verb-object sentence is formed by combining words such as person, night, sky, star, and look into &quot;People lo…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1030,8 +1108,8 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/36-1.jpg">
-        <img class="img3 border1" src="./img/36-2.jpg">
+        <img class="img3 border1" src="./img/36-1.jpg" alt="[Figure 36] Combining Simple Sentences to Form More Complex Sentences Two simple sentences combine to form a more complex sentence. (1/2)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/36-2.jpg" alt="[Figure 36] Combining Simple Sentences to Form More Complex Sentences Two simple sentences combine to form a more complex sentence. (2/2)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1047,7 +1125,7 @@
 <!--
     <div class="container">
       <div class="text-container">  
-        <p class="text-large">5) Towards the Interstellar Rosetta Stone</p>    
+        <h3 class="text-large">5) Towards the Interstellar Rosetta Stone</h3>    
         <p>
           Transmission Hangeul can ultimately be seen as a kind of 'Rosetta Stone' and 'Hunminjeongeum' for extraterrestrial intelligence. While it does not cover everything about human language, it can at least provide extraterrestrial linguists with a sufficient understanding of the structure and characteristics of human language, particularly Korean.
           <br><br>
@@ -1073,7 +1151,7 @@
 
     <div class="container">
       <div class="text-container">
-        <p class="text-large">5) From Earth, beyond the distance between the stars</p>    
+        <h3 class="text-large">5) From Earth, beyond the distance between the stars</h3>    
         <p>
           The message that Transmission Hangeul aims to convey to the universe through our human language is as follows. All the information contained in the dictionary is structured to enable extraterrestrial intelligence to understand this message.
         </p>
@@ -1237,7 +1315,7 @@
 
     <div class="container">
       <div class="image-container">
-        <img class="img4 border1" src="./img/38.jpg">
+        <img class="img4 border1" src="./img/38.jpg" alt="[Figure 39] All the information contained in Transmission Hangeul is structured to enable extraterrestrial intelligence to understand the message written in human language." width="2000" height="1125" style="width: 1067px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -1246,10 +1324,10 @@
       </div>
     </div>
     
-    <p class="title1">5. Transmission through laser</p>
+    <h2 class="title1">5. Transmission through laser</h2>
     <div class="container">
       <div class="text-container">
-        <p class="text-large">1) Transmission Date and Place</p>
+        <h3 class="text-large">1) Transmission Date and Place</h3>
         <p>
           Transmission Hangeul was sent into space on November 16, 2024, from the Metaspace Observatory in Osong, South Korea. This date marks the 50th anniversary of the Arecibo Message, humanity's first interstellar message, transmitted on November 16, 1974.
         </p>
@@ -1258,7 +1336,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/39-1.jpg">
+        <img class="img1" src="./img/39-1.jpg" alt="[Figure 40] On November 16, 1974, the Arecibo Message, the first modern interstellar message from humanity, was transmitted into space from the Arecibo Observatory in Puerto Rico." width="1200" height="800" style="width: 750px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -1270,7 +1348,7 @@
   
     <div class="container">
       <div class="text-container">      
-        <p class="text-large">2) Data Encoding and Transmission Method</p>    
+        <h3 class="text-large">2) Data Encoding and Transmission Method</h3>    
         <p>
           Transmission Hangeul was transmitted into space using an infrared laser with a wavelength of 1550 nm. The greatest advantage of lasers is that, compared with the radio waves that have traditionally been used for space communication, they can transmit far more data in the same amount of time. Lasers can also deliver a much stronger signal to the receiving point with the same output power. Because of these advantages, laser communication is attracting attention as a next-generation space communication technology.
         </p>
@@ -1279,7 +1357,7 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/40.jpg">
+        <img class="img1" src="./img/40.jpg" alt="[Figure 41] Telescope with laser transmitter used to transmit Transmission Hangeul Transmission Hangeul was sent using a 1550 nm infrared laser. Laser communication is being deve…" width="3000" height="1688" style="width: 889px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1304,7 +1382,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3" src="./img/41.jpg">
+        <img class="img3" src="./img/41.jpg" alt="[Figure 42] Data Encoding Method of TMDS The TMDS encoding method has the advantage of transmitting large amounts of data in real time without compression, while keeping the sign…" width="3458" height="1292" style="width: 1071px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1332,8 +1410,8 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3" src="./img/42.jpg">
-        <img class="img3" src="./img/43.jpg">
+        <img class="img3" src="./img/42.jpg" alt="[Figure 43] Transmission Hangeul was sent using a 1550 nm infrared laser, which is invisible to the human eye. The green laser seen in the picture is a guide laser pointing towar…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3" src="./img/43.jpg" alt="[Figure 44] The laser transmitter aimed at the star Vega, approximately 25 Light-Years from Earth." width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -1346,12 +1424,12 @@
 
     <div class="container">
       <div class="text-container">
-        <p class="text-large">3) Target Celestial Objects</p>    
+        <h3 class="text-large">3) Target Celestial Objects</h3>    
         <p>
           Transmission Hangeul was transmitted towards six celestial objects that are observable from the transmission observatory, including exoplanets similar to the Earth and stars similar to the Sun. The list of selected celestial objects is as follows.
         </p>
           
-        <p class="text-medium">① The Stars Within 50 light-years That Have Earth-like Exoplanets</p>
+        <h4 class="text-medium">① The Stars Within 50 light-years That Have Earth-like Exoplanets</h4>
         <p>
           One of the main methods for finding extraterrestrial life is to look for Earth-like exoplanets. This is because, as far as we know, Earth is the only place in the universe where life and civilization exist. Of course, we cannot assume that life could exist only in environments like that of Earth. Nevertheless, since we have no choice but to rely on the only known example, Transmission Hangeul first selected two stars with exoplanets in this habitable zone, as follows.
         </p>
@@ -1365,7 +1443,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/44.jpg">
+        <img class="img1" src="./img/44.jpg" alt="[Figure 45] Comparison of the Solar System and the TRAPPIST-1 system Among the seven planets orbiting TRAPPIST-1, TRAPPIST-1 e, f, and g are located within the habitable zone." width="5295" height="2978" style="width: 889px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1391,7 +1469,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/45.jpg">
+        <img class="img1" src="./img/45.jpg" alt="[Figure 46] Comparison of the Wolf 1069, Proxima Centauri, and TRAPPIST-1 systems Wolf 1069 b, an Earth-sized planet, is located within the habitable zone." width="682" height="928" style="width: 367px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1407,7 +1485,7 @@
     
     <div class="container">
       <div class="text-container">  
-        <p class="text-medium">② 50th Anniversary of Arecibo Message</p>
+        <h4 class="text-medium">② 50th Anniversary of Arecibo Message</h4>
         <p>
           If it weren't for previous interstellar messages like Arecibo Message, Voyager Golden Record, and Teen-Age Message, as well as astronomers like Carl Sagan and Alexander Zaitsev, Transmission Hangeul would not exist. Therefore, on the 50th anniversary of the Arecibo Message, Transmission Hangeul has selected the following three celestial bodies to honor the pioneers of METI.
           <br><br>
@@ -1420,7 +1498,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/46.jpg">
+        <img class="img1" src="./img/46.jpg" alt="[Figure 47] Messier 13, consisting of approximately 300,000 stars In 1974, Arecibo Message was transmitted towards Messier 13." width="1695" height="1168" style="width: 726px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1448,7 +1526,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/47.jpg">
+        <img class="img1" src="./img/47.jpg" alt="[Figure 48] Vega, a blue-white main-sequence star located about 25 light-years from Earth Vega is the star of extraterrestrial intelligence featured in Carl Sagan's novel and its…" width="2971" height="2971" style="width: 500px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1464,7 +1542,7 @@
       
     <div class="container">
       <div class="image-container">
-        <img class="img3" src="./img/48.jpg">
+        <img class="img3" src="./img/48.jpg" alt="[Figure 49] The extraterrestrial intelligence in the movie Contact tells, ‘The only thing that makes the emptiness bearable is each other.'" width="1920" height="800" style="width: 960px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -1488,7 +1566,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/49.jpg">
+        <img class="img1" src="./img/49.jpg" alt="[Figure 50] 16 Cygni, a triple star system, consists of two Sun-like stars and a red dwarf Cosmic Call was transmitted toward the triple star system 16 Cygni in 1999." width="2000" height="1500" style="width: 667px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1504,7 +1582,7 @@
   
     <div class="container">
       <div class="text-container">        
-        <p class="text-medium">③ Stars and Exoplanets Titled with Korean Names</p>
+        <h4 class="text-medium">③ Stars and Exoplanets Titled with Korean Names</h4>
         <p>
           <span class="highlight">Baekdu (8 Ursae Minoris) and Halla (8 Ursae Minoris b)</span>
           <br>
@@ -1517,7 +1595,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/50.jpg">
+        <img class="img1" src="./img/50.jpg" alt="[Figure 51] Baekdu and Halla are a star and an exoplanet, named in Korean." width="1920" height="1071" style="width: 896px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -1527,7 +1605,7 @@
       </div>
     </div>
     
-    <p class="title1">6. Per Aspera Ad Astra</p>
+    <h2 class="title1">6. Per Aspera Ad Astra</h2>
     <div class="container">
       <div class="text-container"> 
         <p>
@@ -1544,7 +1622,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/51.jpg">
+        <img class="img1" src="./img/51.jpg" alt="[Figure 52] A picture taken of Unhappy during the message transmission test Unhappy hopes to connect the meaning of human life and existence with the universe. Someday, He dreams…" width="3000" height="1688" style="width: 889px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1557,7 +1635,7 @@
       </div>
     </div>
       
-    <p class="title1">7. Participants of Transmission Hageul</p>
+    <h2 class="title1">7. Participants of Transmission Hageul</h2>
     <div class="container">
       <div class="text-container"> 
         <p>
@@ -1602,7 +1680,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/52.jpg">
+        <img class="img1" src="./img/52.jpg" alt="[Figure 53] The first meeting of the members after the formation of Project Transmission Hangeul The location in the picture is the observatory before the transmitter for sending…" width="2944" height="2208" style="width: 667px" loading="lazy" decoding="async">
         <div class="text-container">
           <p class="font-center">
             [Figure 53] The first meeting of the members after the formation of Project Transmission Hangeul

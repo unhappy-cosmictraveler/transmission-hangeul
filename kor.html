@@ -18,7 +18,6 @@
     <meta property="og:locale" content="ko_KR">
     <meta property="og:locale:alternate" content="en_US">
     <link rel="icon" href="./img/favicon.ico" type="image/x-icon">
-  </head>
   
   <style>
     html, body {
@@ -138,18 +137,21 @@
       src: url('./fonts/EBSHunminjeongeumR.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
+      font-display: swap;
     }
     @font-face {
       font-family: 'NotoSansKR-R';
       src: url('./fonts/NotoSansKR-Regular.otf') format('opentype');
       font-weight: normal;
       font-style: normal;
+      font-display: swap;
     }
     @font-face {
       font-family: 'NotoSansKR-M';
       src: url('./fonts/NotoSansKR-Medium.ttf') format('truetype');
       font-weight: normal;
       font-style: normal;
+      font-display: swap;
     }
     @media (max-width: 1080px) {
       html, body {
@@ -198,24 +200,100 @@
         font-size: 120px;
       }
     }
+
+    /* ---- 반응형 보정 (2026-12) ---- */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { word-break: keep-all; overflow-wrap: break-word; }
+    h1, h2, h3, h4 { font-weight: normal; margin: 1em 0; }
+    h1.title0 { margin: 0; line-height: 1.3; }
+    .subtitle {
+      font-family: 'NotoSansKR-M', sans-serif;
+      font-size: 48px;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .lang-nav {
+      font-family: 'NotoSansKR-R', sans-serif;
+      font-size: 16px;
+      text-align: right;
+      padding: 14px 20px 0;
+    }
+    .lang-nav a { text-decoration: none; margin-left: 14px; opacity: 0.75; }
+    .lang-nav a[aria-current="page"] { opacity: 1; text-decoration: underline; }
+    /* 이미지: 고정 높이 대신 폭 기준으로 줄어들게 (데스크톱 크기는 그대로) */
+    .image-container img[class] {
+      height: auto !important;
+      max-width: 100%;
+      vertical-align: middle;
+    }
+    @media (max-width: 1080px) {
+      .text-container p { margin-left: 20px; margin-right: 20px; }
+      .title0 { font-size: clamp(44px, 13vw, 120px); }
+      .subtitle { font-size: clamp(22px, 6.5vw, 48px); }
+      .title1 { font-size: clamp(26px, 6.5vw, 50px); }
+      .title2 { font-size: clamp(22px, 5.5vw, 40px); }
+      .text-large { font-size: clamp(21px, 5.2vw, 30px); }
+      .text-medium, .highlight { font-size: clamp(18px, 4.6vw, 25px); }
+      .font-left, .font-center { font-size: 13px; }
+      table { width: calc(100% - 32px); }
+      td { padding: 12px; }
+      .image-container img[class] { margin: 4px 0; }
+    }
+    @media (max-width: 480px) {
+      html, body { font-size: 17px; }
+      .text-container p { margin-left: 4px; margin-right: 4px; }
+      .container { padding: 10px 14px; }
+    }
   </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "트랜스미션 한글",
+      "alternateName": "Transmission Hangeul",
+      "url": "https://transmission-hangeul.space/kor.html",
+      "inLanguage": "ko",
+      "image": "https://transmission-hangeul.space/img/38.jpg",
+      "dateCreated": "2024-11-16",
+      "description": "한국어와 한글에 대한 정보를 외계 지성체에게 전하기 위해 설계된 세계 최초의 한글 우주 메시지. 2024년 11월 16일, 아레시보 메시지 50주년에 우주로 전송되었다.",
+      "creator": {
+        "@type": "Person",
+        "name": "원종국",
+        "alternateName": [
+          "우주여행자 언해피",
+          "Unhappy the Cosmic Traveler"
+        ],
+        "url": "https://unhappy-cosmictraveler.life/"
+      },
+      "contributor": {
+        "@type": "Organization",
+        "name": "국립중앙과학관"
+      }
+    }
+    </script>
+  </head>
   
   <body>
+    <nav class="lang-nav">
+      <a href="./">Home</a>
+      <a href="./kor.html" lang="ko" aria-current="page">한국어</a>
+      <a href="./eng.html" lang="en">English</a>
+    </nav>
+
+    <br>
     
-    <br><br>
-    
-    <p class="title0">트랜스미션 한글</p>
-    <font size="10" face="NotoSansKR-M">TRANSMISSION HANGEUL</font>
+    <h1 class="title0">트랜스미션 한글</h1>
+    <p class="subtitle">TRANSMISSION HANGEUL</p>
     
     <br><br><br><br>
     
     <div class="image-container">
-      <img class="img4 border1" src="./img/38.jpg">
+      <img class="img4 border1" src="./img/38.jpg" alt="＜트랜스미션 한글＞ 메시지 데이터 대표 이미지" width="2000" height="1125" style="width: 1067px" decoding="async">
     </div>
 
     <br>
 
-    <p class="title1">1. 세계 최초의 한글 우주 메시지 프로젝트</p>
+    <h2 class="title1">1. 세계 최초의 한글 우주 메시지 프로젝트</h2>
     <div class="container">
       <div class="text-container">
         <p>
@@ -229,16 +307,16 @@
     <br>
     
     <div class="image-container">
-      <img class="img0 border2" src="./img/00.jpg">
+      <img class="img0 border2" src="./img/00.jpg" alt="＜트랜스미션 한글＞ 메시지 데이터 대표 이미지" width="3000" height="4243" style="width: 566px" decoding="async">
     </div>
       
     <br><br>
     
-    <p class="title1">2. 외계 지성체에게 닿기 위한 인류의 노력</p>
+    <h2 class="title1">2. 외계 지성체에게 닿기 위한 인류의 노력</h2>
     <div class="container">
       <div class="text-container">
-        <p class="text-large">1) 세티(SETI)와 메티(METI)</p>
-        <p class="text-medium">① 세티(SETI): 외계 지성체 탐사(Search for Extra-Terrestrial Intelligence)</p>
+        <h3 class="text-large">1) 세티(SETI)와 메티(METI)</h3>
+        <h4 class="text-medium">① 세티(SETI): 외계 지성체 탐사(Search for Extra-Terrestrial Intelligence)</h4>
         <p>
           ‘세티(SETI)’라는 이름으로 불리는 ‘외계 지성체 탐사(Search for Extra-Terrestrial Intelligence)’는 1960년대부터 현재까지 진행 중인 전파 천문학의 한 분야로, 먼 우주에서 발생한 인공적인 전자기 신호를 포착함으로써 외계 지성체의 존재 증거를 발견하는 것입니다.
           <br><br>
@@ -249,13 +327,13 @@
 
     <div class="container">
       <div class="image-container">
-        <img class="img2" src="./img/01.jpg">
-        <img class="img2" src="./img/02.jpg">
+        <img class="img2" src="./img/01.jpg" alt="[그림 1] 천문학자 프랭크 드레이크(Frank Drake)는 1960년에 최초의 '외계 지성체 탐사(Search for Extra-Terrestrial Intelligence, SETI)'인 ＜오즈마 프로젝트(Project Ozma)＞를 실시하였습니다." width="1365" height="768" style="width: 533px" loading="lazy" decoding="async">
+        <img class="img2" src="./img/02.jpg" alt="[그림 2] 드레이크는 1961년에 우리은하에 존재할 외계 문명의 수를 추산하는 방정식인 ＜드레이크 방정식(Drake equation)＞을 고안하였습니다." width="1400" height="935" style="width: 449px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
           [그림 1] 천문학자 프랭크 드레이크(Frank Drake)는 1960년에 최초의 '외계 지성체 탐사(Search for Extra-Terrestrial Intelligence, SETI)'인 ＜오즈마 프로젝트(Project Ozma)＞를 실시하였습니다.
-          (그림 출처: <a href="https://www.seti.org/frank-d-drake-1930-2022" target="_blank" ㅋ">National Radio Astronomy Observatory</a>)
+          (그림 출처: <a href="https://www.seti.org/frank-d-drake-1930-2022" target="_blank">National Radio Astronomy Observatory</a>)
           <br>
           [그림 2] 드레이크는 1961년에 우리은하에 존재할 외계 문명의 수를 추산하는 방정식인 ＜드레이크 방정식(Drake equation)＞을 고안하였습니다.
           (그림 출처: <a href="https://www.seti.org/seti-insititute/Drake-Equation-55-Years-Old" target="_blank">SETI Institute</a>)
@@ -265,7 +343,7 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img4" src="./img/03.jpg">
+        <img class="img4" src="./img/03.jpg" alt="[그림 3] 드레이크는 1974년에 인류 최초의 현대식 우주 메시지인 ＜아레시보 메시지(Arecibo Message)＞를 만들어 M13 구상성단을 향해 전송했습니다." width="1445" height="4570" style="width: 190px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -277,8 +355,8 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/04.jpg">
-        <img class="img1" src="./img/05.jpg">
+        <img class="img1" src="./img/04.jpg" alt="[그림 4] 우주 탐사선 보이저호(Voyager)가 지구를 향해 보낸 신호는 지구에서 멀리 떨어진 곳으로부터 도달한 인공적인 전자기 신호의 특징을 잘 보여줍니다." width="1024" height="1653" style="width: 310px" loading="lazy" decoding="async">
+        <img class="img1" src="./img/05.jpg" alt="[그림 5] 2019년에 프록시마 센타우리(Proxima Centauri) 방향에서 관측된 전자기 신호인 'BLC1'은 추가적인 조사 끝에 지구 근처의 간섭에 의한 것으로 결론지어졌습니다." width="1751" height="2617" style="width: 335px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -293,7 +371,7 @@
     
     <div class="container">
       <div class="text-container">
-        <p class="text-medium">② 메티(METI): Messaging to Extra-Terrestrial Intelligence</p>
+        <h4 class="text-medium">② 메티(METI): Messaging to Extra-Terrestrial Intelligence</h4>
         <p>
           ‘메티(METI)’는 ‘Messaging to Extra-Terrestrial Intelligence'의 약자로, 외계 지성체에게 도달하는 것을 목표로 하는 일종의 정보 또는 데이터인 '우주 메시지(Interstellar message)'를 개발하고 이를 우주로 전송하는 것을 목표로 합니다. 세티가 외계 지성체를 찾기 위해 우주로부터의 신호를 계속 ‘듣는' 것에 집중한다면, 메티는 우리의 존재를 우주에 먼저 '알리는' 것에 집중하는 분야라고 할 수 있는 것입니다. 이로 인해 메티는 세티보다 더 '능동적인' 외계 지성체 탐사라고 불리기도 합니다. 또한 주로 전파 천문학을 중심으로 하는 세티와 달리 메티는 언어학, 인류학, 심리학, 고고학, 생물학, 뇌과학, 예술 등 다양한 분야의 관점이 얽힌 학제적 성격을 띠고 있다는 점도 독특한 특징입니다.
           <br><br>
@@ -304,8 +382,8 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img2" src="./img/06.jpg">
-        <img class="img2" src="./img/07.jpg">
+        <img class="img2" src="./img/06.jpg" alt="[그림 6] 심리학자 더글라스 바코치(Douglas Vakoch)를 대표로 하는 ' 메티 인터내셔널(METI International) '은 다양한 분야의 전문가들이 모여 메티 연구를 집중하는 학제 간 연구 기관입니다." width="3350" height="1892" style="width: 531px" loading="lazy" decoding="async">
+        <img class="img2" src="./img/07.jpg" alt="[그림 7] '메티(METI)'라는 이름을 처음 제안한 러시아의 천문학자 알렉산더 자이체프(Alexander Zaitzev)는 우주로 메시지를 보내는 일의 중요성을 강조하였습니다." width="600" height="400" style="width: 450px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -320,7 +398,7 @@
 
     <div class="container">
       <div class="text-container">
-        <p class="text-large">2) 우주로 보내진 메시지들</p>
+        <h3 class="text-large">2) 우주로 보내진 메시지들</h3>
         <p>
           우리 인류는 지난 50여 년간 종종 우주로 메시지를 보내왔습니다. 이들은 ＜아레시보 메시지＞와 같이 전파 송신기를 통해 디지털 데이터의 형태로 우주로 전송되거나 ＜보이저 골든 레코드＞와 같은 금속 물체로 제작되어 우주 탐사선에 실려 우주로 보내졌습니다. 이러한 시도들은 외계 지성체와의 접촉을 목표로 하는 진지한 과학적 시도로서 뿐만 아니라, 인류가 스스로를 돌아보고 우리의 존재와 문화를 하나의 이야기로 정리하는 과정이기도 했습니다.
         </p>
@@ -329,12 +407,12 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img2" src="./img/08-1.jpg">
-        <img class="img2" src="./img/03.jpg">
-        <img class="img2" src="./img/08-3.jpg">
+        <img class="img2" src="./img/08-1.jpg" alt="[그림 8] 인류가 지난 50여 년 동안 우주로 보낸 메시지들: ＜ 파이오니어 금속판(Pioneer Plaque, 1972) ＞, ＜ 아레시보 메시지(Arecibo Message, 1974) ＞, ＜ 보이저 골든 레코드(Voyager Golden Record, 1977) ＞, ＜ 코스믹 콜(Cosmic Call, 19…" width="1205" height="811" style="width: 446px" loading="lazy" decoding="async">
+        <img class="img2" src="./img/03.jpg" alt="[그림 8] 인류가 지난 50여 년 동안 우주로 보낸 메시지들: ＜ 파이오니어 금속판(Pioneer Plaque, 1972) ＞, ＜ 아레시보 메시지(Arecibo Message, 1974) ＞, ＜ 보이저 골든 레코드(Voyager Golden Record, 1977) ＞, ＜ 코스믹 콜(Cosmic Call, 19…" width="1445" height="4570" style="width: 95px" loading="lazy" decoding="async">
+        <img class="img2" src="./img/08-3.jpg" alt="[그림 8] 인류가 지난 50여 년 동안 우주로 보낸 메시지들: ＜ 파이오니어 금속판(Pioneer Plaque, 1972) ＞, ＜ 아레시보 메시지(Arecibo Message, 1974) ＞, ＜ 보이저 골든 레코드(Voyager Golden Record, 1977) ＞, ＜ 코스믹 콜(Cosmic Call, 19…" width="2215" height="2215" style="width: 300px" loading="lazy" decoding="async">
         <br>
-        <img class="img2" src="./img/08-4.jpg">
-        <img class="img2" src="./img/08-5.jpg">
+        <img class="img2" src="./img/08-4.jpg" alt="[그림 8] 인류가 지난 50여 년 동안 우주로 보낸 메시지들: ＜ 파이오니어 금속판(Pioneer Plaque, 1972) ＞, ＜ 아레시보 메시지(Arecibo Message, 1974) ＞, ＜ 보이저 골든 레코드(Voyager Golden Record, 1977) ＞, ＜ 코스믹 콜(Cosmic Call, 19…" width="1524" height="1016" style="width: 450px" loading="lazy" decoding="async">
+        <img class="img2" src="./img/08-5.jpg" alt="[그림 8] 인류가 지난 50여 년 동안 우주로 보낸 메시지들: ＜ 파이오니어 금속판(Pioneer Plaque, 1972) ＞, ＜ 아레시보 메시지(Arecibo Message, 1974) ＞, ＜ 보이저 골든 레코드(Voyager Golden Record, 1977) ＞, ＜ 코스믹 콜(Cosmic Call, 19…" width="626" height="426" style="width: 441px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -355,7 +433,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/09-1.jpg">
+        <img class="img1" src="./img/09-1.jpg" alt="[그림 9] ＜보이저 골든 레코드＞에는 인류의 모습을 보여주는 116장의 사진과 55개국의 언어로 녹음된 인사말 그리고 자연의 소리 등이 담겨 있습니다." width="2048" height="1418" style="width: 722px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -367,7 +445,7 @@
 
     <div class="container">
       <div class="text-container">       
-        <p class="text-large">3) 어떻게 외계 지성체가 이해할 수 있는 메시지를 만들까?</p>
+        <h3 class="text-large">3) 어떻게 외계 지성체가 이해할 수 있는 메시지를 만들까?</h3>
         <p>
           우주 메시지를 설계하는 데 있어서 가장 어려운 점은 우리가 아직 외계 지성체에 대해서 아무것도 알지 못한다는 점입니다. 그렇기 때문에 우주 메시지를 만들기 위해서는 먼저 외계 지성체에 대한 최소한 가정과 조건을 필요로 합니다. 현대의 메티는 메시지가 도달하고자 하는 외계 지성체에 대한 조건을 다음과 같이 정의하고 이를 기반으로 우주 메시지를 설계합니다.
           <br><br>
@@ -386,7 +464,7 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img2" src="./img/10.jpg">
+        <img class="img2" src="./img/10.jpg" alt="[그림 10] 수학자 한스 프로이덴탈(Hans Freudenthal)의 저서 ＜링코스(Lincos: Lingua Cosmica, 1960)＞는 수학과 논리의 문법을 활용해 외계 지성체와 소통할 수 있는 가능성을 제시하였습니다." width="599" height="288" style="width: 624px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -400,7 +478,7 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/11.jpg">
+        <img class="img1" src="./img/11.jpg" alt="[그림 11] 칼 세이건(Carl Sagan)의 소설과 이를 원작으로 하는 영화 ＜콘택트(Contact), 1997＞에는 수학과 과학이 유일한 '우주의 언어'라고 언급됩니다." width="687" height="450" style="width: 763px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -414,7 +492,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/12.jpg">
+        <img class="img1" src="./img/12.jpg" alt="[그림 12] 1999년에 우주로 전송된 우주 메시지 ＜코스믹 콜＞은 여러 과학적 정보를 수학의 언어로 정교하게 표현하고 있습니다." width="1524" height="1016" style="width: 750px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -424,17 +502,17 @@
       </div>
     </div>
     
-    <p class="title1">3. 새로운 우주 메시지가 필요하다!</p>
+    <h2 class="title1">3. 새로운 우주 메시지가 필요하다!</h2>
     <div class="container">
       <div class="text-container">
-        <p class="text-large">1) 언제까지 수학만으로 대화할 수 있을까?</p>    
+        <h3 class="text-large">1) 언제까지 수학만으로 대화할 수 있을까?</h3>    
         <p>
           앞서 언급한 대로 그동안의 우주 메시지는 수학의 언어를 중심으로 구성되어 왔습니다. 분명 수학은 온 우주를 관통하는 언어가 될 만합니다. 그동안 인류가 발견한 우주의 모든 과학 법칙은 수학으로 온전히 표현할 수 있으니까요. 하지만 언제까지 수학의 방식으로 대화할 수 있을까요? 인간은 ＜스타트렉(Star Trek)＞의 '벌칸(Vulcan)'처럼 논리만으로 사고하는 존재가 아닙니다. 특히 '행복', '희망', '자유', '영혼' 그리고 '사랑'과 같은 개념들은 하나의 논리적 또는 정량적 방식으로 정의하기 어려운 다차원적인 개념입니다. 무엇보다 이러한 개념들은 우리 인간의 문화와 심리 그리고 삶에 깊은 연관이 있습니다. 즉 인간이 어떤 존재인가를 설명할 때 빠져서는 안 될 개념들인 것입니다. 이러한 개념들을 외계 지성체에게 전달해야 할 때 우리는 수학의 언어로 온전히 그 의미를 전달할 수 있을까요?
         </p>
         
         <br>
         
-        <p class="text-large">2) 왜 인간의 언어로는 우주 메시지를 만들 수 없을까?</p>
+        <h3 class="text-large">2) 왜 인간의 언어로는 우주 메시지를 만들 수 없을까?</h3>
         <p>
           1977년에 우주로 보내진 우주 메시지인 ＜보이저 골든 레코드＞에는 전 세계 55개국의 언어로 녹음된 인사말이 담겨있습니다. 다음은 그중 하나인 아랍어로 녹음된 인사말입니다.
         </p>
@@ -453,7 +531,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3" src="./img/13.jpg">
+        <img class="img3" src="./img/13.jpg" alt="[그림 13] 인간의 언어는 인간의 생물학적 특징과 사고방식에 매우 긴밀하게 연결되어 있습니다. 또한 인간은 다른 사람과의 상호작용으로 언어를 습득합니다." width="800" height="523" style="width: 612px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -465,7 +543,7 @@
     
     <div class="container">
       <div class="text-container">
-        <p class="text-large">3) ＜틴에이지 메시지＞: 외계 지성체를 위한 그림 사전을 만들려는 첫 시도</p>
+        <h3 class="text-large">3) ＜틴에이지 메시지＞: 외계 지성체를 위한 그림 사전을 만들려는 첫 시도</h3>
         <p>
           인간의 언어로 작성된 메시지를 외계 지성체가 해독할 수 있도록 하기 위한 일종의 사전을 만들려는 시도가 아예 없었던 것은 아닙니다. 알렉산더 자이체프가 만든 ＜틴에이지 메시지(Teen-Age Message)＞는 음악, 이미지, 텍스트 등 다양한 형태의 데이터로 이루어진 우주 메시지입니다.
           <br><br>
@@ -520,7 +598,7 @@
           </td>
           <td>
             <div class="image-container">
-              <img class="img0" src="./img/14.jpg">
+              <img class="img0" src="./img/14.jpg" alt="[그림 14] 텍스트 메시지를 이루는 어휘 중 12개의 단어를 설명하는 이미지 사전" width="76" height="904" style="width: 67px" loading="lazy" decoding="async">
             </div>
           </td>
         </tr>
@@ -550,7 +628,7 @@
     
     <div class="container">
       <div class="text-container">
-        <p class="text-large">4) 언어는 이해의 열쇠</p>
+        <h3 class="text-large">4) 언어는 이해의 열쇠</h3>
         <p>
           이처럼 인간의 언어가 우주 메시지에는 적합하지 않다는 인식에도 불구하고 우주를 향해 인간의 언어로 표현된 메시지를 보내고 싶은 우리의 마음은 여전히 뿌리치기 어려운 모양입니다. ＜보이저 골든 레코드＞ 이후로도 여러 사람의 문자나 음성 메시지들을 모아 우주로 보낸 사례가 있지만, 이들 역시 그 내용을 해독할 수 있게 하는 단서까지 함께 우주로 보내지는 못했습니다.
           <br><br>
@@ -561,7 +639,7 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img3" src="./img/15.jpg">
+        <img class="img3" src="./img/15.jpg" alt="[그림 15] 테드 창의 소설 ＜당신 인생의 이야기, 2002＞와 이를 원작으로 하는 영화 ＜컨택트(Arrival, 2016)＞에는 외계 지성체의 언어를 이해해 나가는 언어학자의 모습이 그려집니다." width="1888" height="858" style="width: 880px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -577,7 +655,7 @@
     </p>
     <div class="container">
       <div class="text-container">
-        <p class="text-large">1) 어떤 언어를 선택할 것인가?</p>    
+        <h3 class="text-large">1) 어떤 언어를 선택할 것인가?</h3>    
         <p>
           프로젝트 ＜트랜스미션 한글＞의 첫 번째 목표는 인간의 언어에 대한 기본적인 정보를 담은 일종의 '언어 사전'을 만들어 이를 통해 외계 지성체가 인간의 언어로 표현된 메시지를 이해할 수 있게 하는 것입니다.
           <br><br>
@@ -590,7 +668,7 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img3" src="./img/16.jpg">
+        <img class="img3" src="./img/16.jpg" alt="[그림 16] 대부분의 인간 언어는 '어족'이라는 집단으로 분류할 수 있습니다. 어족은 계통적, 발생적으로 하나의 단위를 이루는 언어 집단을 의미하는데, 이는 해당 어족의 모든 언어가 하나의 공통된 조상에서 갈라져 나왔음을 의미하는 것입니다." width="1689" height="740" style="width: 913px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -601,7 +679,7 @@
     
     <div class="container">
       <div class="text-container">
-        <p class="text-large">2) 한글의 특징</p>    
+        <h3 class="text-large">2) 한글의 특징</h3>    
         <p>
           주로 한국어를 표기하는 데 사용하는 문자인 '한글'은 형태적으로 몇 가지 두드러진 점을 지니고 있습니다.
           <br><br>
@@ -616,7 +694,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/17.jpg">
+        <img class="img1" src="./img/17.jpg" alt="[그림 17] 한글의 구조 한글의 자음은 인간의 발성 기관의 형태에서, 모음은 동양 철학의 사상을 반영해 디자인되었습니다." width="2022" height="2022" style="width: 500px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -632,7 +710,7 @@
 
     <div class="container">
       <div class="text-container">
-        <p class="text-large">3) 2차원의 정보 표현 방식</p>
+        <h3 class="text-large">3) 2차원의 정보 표현 방식</h3>
         <p>
           ＜트랜스미션 한글＞은 2차원 평면 위에 문자, 기호, 이미지를 배치하는 방식으로 정보를 전달합니다. 이는 인간의 시각에 기반한 정보 표현 방식입니다.
           <br><br>
@@ -647,7 +725,7 @@
 
     <div class="container">
       <div class="text-container">
-        <p class="text-large">4) 외계 지성체를 위한 한국어 및 한글 사전</p>
+        <h3 class="text-large">4) 외계 지성체를 위한 한국어 및 한글 사전</h3>
         <p>
           ＜트랜스미션 한글＞을 이루는 전체 데이터는 흔히 4K라고 부르는, 3840×2160 해상도의 컬러 이미지 180장으로 구성되어 있습니다. 이 안에는 명사 239개, 동사 56개, 형용사 36개, 부사 13개 등을 포함한 총 375개의 한국어 어휘에 대한 정보가 담겨 있습니다. 또한 주어와 서술어를 중심으로 한 기본 문장 구조, 여러 문장을 연결하는 방법, 품사의 변환과 동사의 활용 등 한국어 문법 체계에 대한 기본적인 정보도 함께 담겨 있습니다.
         </p>
@@ -656,7 +734,7 @@
 
     <div class="container">
       <div class="image-container">
-        <img class="img0 border2" src="./img/18.jpg">
+        <img class="img0 border2" src="./img/18.jpg" alt="[그림 18] ＜트랜스미션 한글＞의 전체 이미지 데이터 ＜트랜스미션 한글＞의 이미지 데이터는 3840 * 2160 해상도의 컬러 이미지 180장으로 이루어져 있으며, 한국어 어휘와 문법에 대한 정보가 담겨 있습니다." width="2500" height="2531" style="width: 790px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -671,7 +749,7 @@
     
     <div class="container">
       <div class="text-container"> 
-        <p class="text-medium">① 첫 번째 부분: 메시지를 구성하는 데이터와 정보의 특징</p>
+        <h4 class="text-medium">① 첫 번째 부분: 메시지를 구성하는 데이터와 정보의 특징</h4>
         <p>
           ＜트랜스미션 한글＞의 첫 번째 부분은 외계 지성체에게 그들이 수신한 데이터를 우리가 의도한 컬러 이미지와 오디오로 정확히 복원했음을 알려주고, 2차원의 평면에 기호와 문자 그리고 이미지로 정보를 표현하는 인간의 방식을 알려줍니다.
         </p>
@@ -680,7 +758,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1 border1" src="./img/19.jpg">
+        <img class="img1 border1" src="./img/19.jpg" alt="[그림 19] ＜트랜스미션 한글＞의 첫 번째 부분 ＜트랜스미션 한글＞의 첫 번째 부분은 외계 지성체가 메시지 데이터를 제대로 복원했음을 알려주고, 메시지에서 정보가 표현되는 방식을 외계 지성체에게 알려줍니다." width="2500" height="2531" style="width: 494px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -697,8 +775,8 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/20-1.jpg">
-        <img class="img3 border1" src="./img/20-2.jpg">
+        <img class="img3 border1" src="./img/20-1.jpg" alt="[그림 20] 컬러 이미지와 오디오 데이터의 형태 컬러 이미지는 빨강(R), 초록(G), 파랑(B)의 색 조합과 가장 어두운 색(검은색: 0)에서 가장 밝은 색(흰색: 255)까지 총 256 단계의 밝기로 이루어진 디지털 데이터입니다. 오디오 데이터는 1차원의 파형으로 이루어져 있습니다. (1/2)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/20-2.jpg" alt="[그림 20] 컬러 이미지와 오디오 데이터의 형태 컬러 이미지는 빨강(R), 초록(G), 파랑(B)의 색 조합과 가장 어두운 색(검은색: 0)에서 가장 밝은 색(흰색: 255)까지 총 256 단계의 밝기로 이루어진 디지털 데이터입니다. 오디오 데이터는 1차원의 파형으로 이루어져 있습니다. (2/2)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -715,8 +793,8 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/21-1.jpg">
-        <img class="img3 border1" src="./img/21-2.jpg">
+        <img class="img3 border1" src="./img/21-1.jpg" alt="[그림 21] 인간이 수를 표현하는 방식과 물리 단위에 대한 정의 십진법, 사칙연산, 지수와 분수 등 인간이 수를 표현하는 방식과 질량, 길이, 시간, 온도 등 기본적인 물리량을 나타내는 단위를 인간이 정의하는 방식을 외계 지성체에게 알려줍니다. (1/2)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/21-2.jpg" alt="[그림 21] 인간이 수를 표현하는 방식과 물리 단위에 대한 정의 십진법, 사칙연산, 지수와 분수 등 인간이 수를 표현하는 방식과 질량, 길이, 시간, 온도 등 기본적인 물리량을 나타내는 단위를 인간이 정의하는 방식을 외계 지성체에게 알려줍니다. (2/2)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -733,7 +811,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/22.jpg">
+        <img class="img3 border1" src="./img/22.jpg" alt="[그림 22] 한글의 자음과 모음 그리고 모아쓰기 자음과 모음의 조합으로 개별 글자를 만드는 한글의 구조를 외계 지성체에게 알려줍니다." width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -748,7 +826,7 @@
 
     <div class="container">
       <div class="text-container"> 
-        <p class="text-medium">② 두 번째 부분: 명사</p>
+        <h4 class="text-medium">② 두 번째 부분: 명사</h4>
         <p>
           ＜트랜스미션 한글＞의 두 번째 부분은 한국어 명사들의 의미를 설명하는 부분입니다. 이 명사들은 ‘우주’, ‘지구’, ‘생명’, ‘인간' '문화와 문명', ‘감정’ 그리고 ‘인간의 삶’까지, 외계 지성체와 인류가 공통으로 알고 있을 가장 큰 개념에서부터 점차 인간만이 지닌 고유한 개념으로 나아가는 순서로 배치되어 있습니다. 그리고 어린아이에게 그림으로 단어의 의미를 설명하듯이 단어와 이미지를 함께 구성하여 외계 지성체에게 각 단어의 의미를 설명합니다.
           <br><br>
@@ -759,7 +837,7 @@
 
     <div class="container">
       <div class="image-container">
-        <img class="img1 border1" src="./img/23.jpg">
+        <img class="img1 border1" src="./img/23.jpg" alt="[그림 23] ＜트랜스미션 한글＞의 두 번째 부분 ＜트랜스미션 한글＞의 두 번째 부분은 여러 한국어 명사 어휘의 의미를 외계 지성체에게 알려줍니다." width="2500" height="2531" style="width: 494px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -776,10 +854,10 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/24-1.jpg">
+        <img class="img3 border1" src="./img/24-1.jpg" alt="[그림 24] 관측 가능한 우주에 대한 정의와 우리 은하에서 태양계와 지구의 위치 빅뱅과 우주 팽창 그리고 우주배경복사 등 현대 우주론을 상징하는 일러스트레이션과 현재까지 인간이 관측한 우주 지도의 모습을 통해 '우주'라는 단어의 의미를 외계 지성체에게 알려주고, 우리은하에서 태양계와 지구의 위치를 함께 알려줍니다.…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/24-2.jpg">
-        <img class="img3 border1" src="./img/24-3.jpg">
+        <img class="img3 border1" src="./img/24-2.jpg" alt="[그림 24] 관측 가능한 우주에 대한 정의와 우리 은하에서 태양계와 지구의 위치 빅뱅과 우주 팽창 그리고 우주배경복사 등 현대 우주론을 상징하는 일러스트레이션과 현재까지 인간이 관측한 우주 지도의 모습을 통해 '우주'라는 단어의 의미를 외계 지성체에게 알려주고, 우리은하에서 태양계와 지구의 위치를 함께 알려줍니다.…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/24-3.jpg" alt="[그림 24] 관측 가능한 우주에 대한 정의와 우리 은하에서 태양계와 지구의 위치 빅뱅과 우주 팽창 그리고 우주배경복사 등 현대 우주론을 상징하는 일러스트레이션과 현재까지 인간이 관측한 우주 지도의 모습을 통해 '우주'라는 단어의 의미를 외계 지성체에게 알려주고, 우리은하에서 태양계와 지구의 위치를 함께 알려줍니다.…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -796,14 +874,14 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/25-1.jpg">
+        <img class="img3 border1" src="./img/25-1.jpg" alt="[그림 25] 지구의 물리적 특성과 자연환경 암석 지형, 풍부한 물과 대기 그리고 적당한 온도 등 생명이 살기 적합한 환경으로 이루어진 지구의 모습을 외계 지성체에게 보여줍니다. (1/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/25-2.jpg">
-        <img class="img3 border1" src="./img/25-3.jpg">
+        <img class="img3 border1" src="./img/25-2.jpg" alt="[그림 25] 지구의 물리적 특성과 자연환경 암석 지형, 풍부한 물과 대기 그리고 적당한 온도 등 생명이 살기 적합한 환경으로 이루어진 지구의 모습을 외계 지성체에게 보여줍니다. (2/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/25-3.jpg" alt="[그림 25] 지구의 물리적 특성과 자연환경 암석 지형, 풍부한 물과 대기 그리고 적당한 온도 등 생명이 살기 적합한 환경으로 이루어진 지구의 모습을 외계 지성체에게 보여줍니다. (3/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img2 border1" src="./img/25-4.jpg">
-        <img class="img2 border1" src="./img/25-5.jpg">
-        <img class="img2 border1" src="./img/25-6.jpg">
+        <img class="img2 border1" src="./img/25-4.jpg" alt="[그림 25] 지구의 물리적 특성과 자연환경 암석 지형, 풍부한 물과 대기 그리고 적당한 온도 등 생명이 살기 적합한 환경으로 이루어진 지구의 모습을 외계 지성체에게 보여줍니다. (4/6)" width="3000" height="1688" style="width: 533px" loading="lazy" decoding="async">
+        <img class="img2 border1" src="./img/25-5.jpg" alt="[그림 25] 지구의 물리적 특성과 자연환경 암석 지형, 풍부한 물과 대기 그리고 적당한 온도 등 생명이 살기 적합한 환경으로 이루어진 지구의 모습을 외계 지성체에게 보여줍니다. (5/6)" width="3000" height="1688" style="width: 533px" loading="lazy" decoding="async">
+        <img class="img2 border1" src="./img/25-6.jpg" alt="[그림 25] 지구의 물리적 특성과 자연환경 암석 지형, 풍부한 물과 대기 그리고 적당한 온도 등 생명이 살기 적합한 환경으로 이루어진 지구의 모습을 외계 지성체에게 보여줍니다. (6/6)" width="3000" height="1688" style="width: 533px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -820,10 +898,10 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/26-1.jpg">
-        <img class="img3 border1" src="./img/26-2.jpg">
+        <img class="img3 border1" src="./img/26-1.jpg" alt="[그림 26] 지구의 다양한 생물과 순환하는 생태계의 모습 다양한 생물이 조화롭게 공존하는 지구 생태계의 모습을 외계 지성체에게 보여줍니다. (1/3)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/26-2.jpg" alt="[그림 26] 지구의 다양한 생물과 순환하는 생태계의 모습 다양한 생물이 조화롭게 공존하는 지구 생태계의 모습을 외계 지성체에게 보여줍니다. (2/3)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/26-3.jpg">
+        <img class="img3 border1" src="./img/26-3.jpg" alt="[그림 26] 지구의 다양한 생물과 순환하는 생태계의 모습 다양한 생물이 조화롭게 공존하는 지구 생태계의 모습을 외계 지성체에게 보여줍니다. (3/3)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -840,15 +918,15 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/27-1.jpg">
+        <img class="img3 border1" src="./img/27-1.jpg" alt="[그림 27] 인간의 다양한 모습과 시청각을 활용한 소통 방식 다양한 외모적 특성을 지니고, 주로 시각과 청각을 활용해 의사소통을 하는 인간의 모습을 외계 지성체에게 보여줍니다. (1/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/27-2.jpg">
-        <img class="img3 border1" src="./img/27-3.jpg">
+        <img class="img3 border1" src="./img/27-2.jpg" alt="[그림 27] 인간의 다양한 모습과 시청각을 활용한 소통 방식 다양한 외모적 특성을 지니고, 주로 시각과 청각을 활용해 의사소통을 하는 인간의 모습을 외계 지성체에게 보여줍니다. (2/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/27-3.jpg" alt="[그림 27] 인간의 다양한 모습과 시청각을 활용한 소통 방식 다양한 외모적 특성을 지니고, 주로 시각과 청각을 활용해 의사소통을 하는 인간의 모습을 외계 지성체에게 보여줍니다. (3/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/27-4.jpg">
-        <img class="img3 border1" src="./img/27-5.jpg">
+        <img class="img3 border1" src="./img/27-4.jpg" alt="[그림 27] 인간의 다양한 모습과 시청각을 활용한 소통 방식 다양한 외모적 특성을 지니고, 주로 시각과 청각을 활용해 의사소통을 하는 인간의 모습을 외계 지성체에게 보여줍니다. (4/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/27-5.jpg" alt="[그림 27] 인간의 다양한 모습과 시청각을 활용한 소통 방식 다양한 외모적 특성을 지니고, 주로 시각과 청각을 활용해 의사소통을 하는 인간의 모습을 외계 지성체에게 보여줍니다. (5/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/27-6.jpg">
+        <img class="img3 border1" src="./img/27-6.jpg" alt="[그림 27] 인간의 다양한 모습과 시청각을 활용한 소통 방식 다양한 외모적 특성을 지니고, 주로 시각과 청각을 활용해 의사소통을 하는 인간의 모습을 외계 지성체에게 보여줍니다. (6/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -865,14 +943,14 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/28-1.jpg">
-        <img class="img3 border1" src="./img/28-2.jpg">
+        <img class="img3 border1" src="./img/28-1.jpg" alt="[그림 28] 인간의 다양한 문화와 예술 다양한 의복과 음식 그리고 종교적 행위의 모습을 통해 인간 문화의 다양성을 보여주고, 그림과 음악과 같은 예술 작품을 창작하는 인간의 모습을 외계 지성체에게 보여줍니다. (1/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/28-2.jpg" alt="[그림 28] 인간의 다양한 문화와 예술 다양한 의복과 음식 그리고 종교적 행위의 모습을 통해 인간 문화의 다양성을 보여주고, 그림과 음악과 같은 예술 작품을 창작하는 인간의 모습을 외계 지성체에게 보여줍니다. (2/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/28-3.jpg">
-        <img class="img3 border1" src="./img/28-4.jpg">
+        <img class="img3 border1" src="./img/28-3.jpg" alt="[그림 28] 인간의 다양한 문화와 예술 다양한 의복과 음식 그리고 종교적 행위의 모습을 통해 인간 문화의 다양성을 보여주고, 그림과 음악과 같은 예술 작품을 창작하는 인간의 모습을 외계 지성체에게 보여줍니다. (3/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/28-4.jpg" alt="[그림 28] 인간의 다양한 문화와 예술 다양한 의복과 음식 그리고 종교적 행위의 모습을 통해 인간 문화의 다양성을 보여주고, 그림과 음악과 같은 예술 작품을 창작하는 인간의 모습을 외계 지성체에게 보여줍니다. (4/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/28-5.jpg">
-        <img class="img3 border1" src="./img/28-6.jpg">
+        <img class="img3 border1" src="./img/28-5.jpg" alt="[그림 28] 인간의 다양한 문화와 예술 다양한 의복과 음식 그리고 종교적 행위의 모습을 통해 인간 문화의 다양성을 보여주고, 그림과 음악과 같은 예술 작품을 창작하는 인간의 모습을 외계 지성체에게 보여줍니다. (5/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/28-6.jpg" alt="[그림 28] 인간의 다양한 문화와 예술 다양한 의복과 음식 그리고 종교적 행위의 모습을 통해 인간 문화의 다양성을 보여주고, 그림과 음악과 같은 예술 작품을 창작하는 인간의 모습을 외계 지성체에게 보여줍니다. (6/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -889,13 +967,13 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/29-1.jpg">
-        <img class="img3 border1" src="./img/29-2.jpg">
+        <img class="img3 border1" src="./img/29-1.jpg" alt="[그림 29] 인류 문명의 밝은 면과 어두운 면 짧은 시간 동안 눈부신 발전을 이루었지만, 그와 동시에 여전히 스스로를 파괴할 가능성도 지니고 있는 인류 문명의 모습을 외계 지성체에게 보여줍니다. (1/5)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/29-2.jpg" alt="[그림 29] 인류 문명의 밝은 면과 어두운 면 짧은 시간 동안 눈부신 발전을 이루었지만, 그와 동시에 여전히 스스로를 파괴할 가능성도 지니고 있는 인류 문명의 모습을 외계 지성체에게 보여줍니다. (2/5)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/29-3.jpg">
-        <img class="img3 border1" src="./img/29-4.jpg">
+        <img class="img3 border1" src="./img/29-3.jpg" alt="[그림 29] 인류 문명의 밝은 면과 어두운 면 짧은 시간 동안 눈부신 발전을 이루었지만, 그와 동시에 여전히 스스로를 파괴할 가능성도 지니고 있는 인류 문명의 모습을 외계 지성체에게 보여줍니다. (3/5)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/29-4.jpg" alt="[그림 29] 인류 문명의 밝은 면과 어두운 면 짧은 시간 동안 눈부신 발전을 이루었지만, 그와 동시에 여전히 스스로를 파괴할 가능성도 지니고 있는 인류 문명의 모습을 외계 지성체에게 보여줍니다. (4/5)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/29-5.jpg">
+        <img class="img3 border1" src="./img/29-5.jpg" alt="[그림 29] 인류 문명의 밝은 면과 어두운 면 짧은 시간 동안 눈부신 발전을 이루었지만, 그와 동시에 여전히 스스로를 파괴할 가능성도 지니고 있는 인류 문명의 모습을 외계 지성체에게 보여줍니다. (5/5)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -912,14 +990,14 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/30-1.jpg">
-        <img class="img3 border1" src="./img/30-2.jpg">
+        <img class="img3 border1" src="./img/30-1.jpg" alt="[그림 30] 인간의 장점 모르는 것을 알기 위한 탐구와 한계를 극복하기 위한 끊임없는 노력 그리고 서로를 돕고 협동을 하는 것은 인간이 지닌 장점입니다. 이를 바탕으로 과학을 연구하고 우주를 탐사해 나가는 인류의 모습을 외계 지성체에게 보여줍니다. (1/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/30-2.jpg" alt="[그림 30] 인간의 장점 모르는 것을 알기 위한 탐구와 한계를 극복하기 위한 끊임없는 노력 그리고 서로를 돕고 협동을 하는 것은 인간이 지닌 장점입니다. 이를 바탕으로 과학을 연구하고 우주를 탐사해 나가는 인류의 모습을 외계 지성체에게 보여줍니다. (2/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/30-3.jpg">
-        <img class="img3 border1" src="./img/30-4.jpg">
+        <img class="img3 border1" src="./img/30-3.jpg" alt="[그림 30] 인간의 장점 모르는 것을 알기 위한 탐구와 한계를 극복하기 위한 끊임없는 노력 그리고 서로를 돕고 협동을 하는 것은 인간이 지닌 장점입니다. 이를 바탕으로 과학을 연구하고 우주를 탐사해 나가는 인류의 모습을 외계 지성체에게 보여줍니다. (3/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/30-4.jpg" alt="[그림 30] 인간의 장점 모르는 것을 알기 위한 탐구와 한계를 극복하기 위한 끊임없는 노력 그리고 서로를 돕고 협동을 하는 것은 인간이 지닌 장점입니다. 이를 바탕으로 과학을 연구하고 우주를 탐사해 나가는 인류의 모습을 외계 지성체에게 보여줍니다. (4/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
         <br>
-        <img class="img3 border1" src="./img/30-5.jpg">
-        <img class="img3 border1" src="./img/30-6.jpg">
+        <img class="img3 border1" src="./img/30-5.jpg" alt="[그림 30] 인간의 장점 모르는 것을 알기 위한 탐구와 한계를 극복하기 위한 끊임없는 노력 그리고 서로를 돕고 협동을 하는 것은 인간이 지닌 장점입니다. 이를 바탕으로 과학을 연구하고 우주를 탐사해 나가는 인류의 모습을 외계 지성체에게 보여줍니다. (5/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/30-6.jpg" alt="[그림 30] 인간의 장점 모르는 것을 알기 위한 탐구와 한계를 극복하기 위한 끊임없는 노력 그리고 서로를 돕고 협동을 하는 것은 인간이 지닌 장점입니다. 이를 바탕으로 과학을 연구하고 우주를 탐사해 나가는 인류의 모습을 외계 지성체에게 보여줍니다. (6/6)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -936,8 +1014,8 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/31-1.jpg">
-        <img class="img3 border1" src="./img/31-2.jpg">
+        <img class="img3 border1" src="./img/31-1.jpg" alt="[그림 31] 인간의 감정 칼 세이건의 '창백한 푸른 점(Pale Blue Dot)'으로 알려진 지구의 모습을 통해 인류가 느끼는 '우주적 외로움'이라는 감정을 보여주고, 이것이 외계 지성체와 인류 사이의 감정적 공감대로까지 이어질 수 있음을 전달합니다. (1/2)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/31-2.jpg" alt="[그림 31] 인간의 감정 칼 세이건의 '창백한 푸른 점(Pale Blue Dot)'으로 알려진 지구의 모습을 통해 인류가 느끼는 '우주적 외로움'이라는 감정을 보여주고, 이것이 외계 지성체와 인류 사이의 감정적 공감대로까지 이어질 수 있음을 전달합니다. (2/2)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -954,8 +1032,8 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/33-1.jpg">
-        <img class="img3 border1" src="./img/33-2.jpg">
+        <img class="img3 border1" src="./img/33-1.jpg" alt="[그림 32] 사랑 사랑은 인간의 감정 중 가장 깊고 보편적인 경험 중 하나입니다. 이러한 사랑의 가장 기본적인 형태는 바로 연인, 가족과 같은 매우 친밀한 관계에서 비롯합니다. 하지만 사랑은 이러한 관계 안에서만 나타나는 감정이 아닙니다. 타인을 배려하고 공동체를 위해 헌신하는 등의 이타적 행동 역시 사랑에서 비롯될…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/33-2.jpg" alt="[그림 32] 사랑 사랑은 인간의 감정 중 가장 깊고 보편적인 경험 중 하나입니다. 이러한 사랑의 가장 기본적인 형태는 바로 연인, 가족과 같은 매우 친밀한 관계에서 비롯합니다. 하지만 사랑은 이러한 관계 안에서만 나타나는 감정이 아닙니다. 타인을 배려하고 공동체를 위해 헌신하는 등의 이타적 행동 역시 사랑에서 비롯될…" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -970,7 +1048,7 @@
    
     <div class="container">
       <div class="image-container">
-        <img class="img1 border1" src="./img/32.jpg">
+        <img class="img1 border1" src="./img/32.jpg" alt="[그림 33] 인간의 삶 인간은 태어나 성장하고, 늙어가며, 결국 죽음을 맞이합니다. 이러한 삶의 순환은 같은 우주를 살아가는 유한한 존재로서 인간과 외계 지성체가 나눌 수 있는 보편적인 경험의 한 형태일지도 모릅니다." width="3000" height="1688" style="width: 889px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -985,7 +1063,7 @@
    
     <div class="container">
       <div class="text-container">
-        <p class="text-medium">③ 세 번째 부분: 동사와 문법</p>
+        <h4 class="text-medium">③ 세 번째 부분: 동사와 문법</h4>
         <p>
           ＜트랜스미션 한글＞의 세 번째 부분은 한국어 동사들의 의미와 함께 여러 단어를 조합해 하나의 문장을 만드는 방식, 즉 문법을 외계 지성체에게 설명합니다.
         </p>
@@ -994,7 +1072,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1 border1" src="./img/34.jpg">
+        <img class="img1 border1" src="./img/34.jpg" alt="[그림 34] ＜트랜스미션 한글＞의 세 번째 부분 ＜트랜스미션 한글＞의 세 번째 부분은 한국어 동사들의 의미와 한국어 문법을 외계 지성체에게 설명합니다." width="2500" height="2531" style="width: 494px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1011,7 +1089,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/35.jpg">
+        <img class="img3 border1" src="./img/35.jpg" alt="[그림 35] ‘주어-동사-목적어’ 구조의 단순한 문장을 만드는 방식 ‘사람’, ‘밤’, 하늘’, ‘별’, ‘보기’라는 단어들을 조합해 ‘사람이 밤하늘의 별을 보다.’라는 문장을 만드는 방식을 외계 지성체에게 설명합니다." width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1028,8 +1106,8 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img3 border1" src="./img/36-1.jpg">
-        <img class="img3 border1" src="./img/36-2.jpg">
+        <img class="img3 border1" src="./img/36-1.jpg" alt="[그림 36] 간단한 문장들을 결합해 더 복잡한 문장을 만드는 방식 간단한 두 문장을 결합하여 더 복잡한 형태의 문장을 만드는 방식을 외계 지성체에게 설명합니다. (1/2)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3 border1" src="./img/36-2.jpg" alt="[그림 36] 간단한 문장들을 결합해 더 복잡한 문장을 만드는 방식 간단한 두 문장을 결합하여 더 복잡한 형태의 문장을 만드는 방식을 외계 지성체에게 설명합니다. (2/2)" width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1045,7 +1123,7 @@
     <!--
     <div class="container">
       <div class="text-container">  
-        <p class="text-large">5) 우주의 모든 존재를 연결하는 ‘로제타 스톤’을 향해</p>    
+        <h3 class="text-large">5) 우주의 모든 존재를 연결하는 ‘로제타 스톤’을 향해</h3>    
         <p>
           ＜트랜스미션 한글＞은 결국 외계 지성체를 위한 일종의 ‘로제타 스톤'이자 ‘훈민정음’이라 할 수 있습니다. 인간 언어의 모든 것을 다 다루지는 못하지만, 적어도 외계의 언어학자에게 인간 언어에 대한 어느 정도의 이해는 충분히 제공할 수는 있을 것입니다.
           <br><br>
@@ -1070,7 +1148,7 @@
 
     <div class="container">
       <div class="text-container">
-        <p class="text-large">5) 별과 별 사이를 넘어 지구로부터</p>  
+        <h3 class="text-large">5) 별과 별 사이를 넘어 지구로부터</h3>  
         <p>
           ＜트랜스미션 한글＞이 외계 지성체에 전하고자 하는 메시지는 바로 다음과 같습니다. 언어 사전 데이터에 담긴 모든 정보는 인간의 언어로 표현된 이 메시지를 외계 지성체가 이해할 수 있게 하기 위한 것이라 할 수 있습니다.
         </p>
@@ -1160,7 +1238,7 @@
 
     <div class="container">
       <div class="image-container">
-        <img class="img4 border1" src="./img/38.jpg">
+        <img class="img4 border1" src="./img/38.jpg" alt="[그림 38] ＜트랜스미션 한글＞에 담긴 모든 정보는 인간의 언어로 표현된 메시지를 외계 지성체가 이해할 수 있게 하기 위한 것입니다." width="2000" height="1125" style="width: 1067px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -1169,10 +1247,10 @@
       </div>
     </div>
         
-    <p class="title1">5. ＜트랜스미션 한글＞의 전송</p>
+    <h2 class="title1">5. ＜트랜스미션 한글＞의 전송</h2>
     <div class="container">
       <div class="text-container">
-        <p class="text-large">1) 전송 날짜 및 장소</p>
+        <h3 class="text-large">1) 전송 날짜 및 장소</h3>
         <p>
           ＜트랜스미션 한글＞은 대한민국 오송에 위치한 '메타스페이스'의 천체 관측소에서 2024년 11월 16일에 우주로 전송되었습니다. 이날은 1974년 11월 16일에 우주로 전송된 인류 최초의 우주 메시지인 ＜아레시보 메시지＞의 50주년이 되는 날입니다.
         </p>
@@ -1181,7 +1259,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/39-1.jpg">
+        <img class="img1" src="./img/39-1.jpg" alt="[그림 39] 1974년 11월 16일 푸에르토리코의 아레시보 천문대에서 인류 최초의 현대식 우주 메시지인 ＜아레시보 메시지＞가 우주로 전송되었습니다." width="1200" height="800" style="width: 750px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -1193,7 +1271,7 @@
   
     <div class="container">
       <div class="text-container">      
-        <p class="text-large">2) 데이터 전송 및 인코딩 방식</p>    
+        <h3 class="text-large">2) 데이터 전송 및 인코딩 방식</h3>    
         <p>
           ＜트랜스미션 한글＞은 파장이 1550 nm인 적외선 영역의 레이저를 통해 우주로 전송되었습니다. 레이저의 가장 큰 장점은 지금까지 우주 통신에서 주로 사용해 온 전파와 비교해 같은 시간 동안 훨씬 더 많은 데이터를 전송할 수 있다는 점입니다. 또한 레이저는 같은 출력으로도 수신 지점까지 훨씬 더 강한 신호를 전송할 수 있습니다. 이러한 장점 덕분에 레이저 통신은 차세대 우주 통신 기술로 주목받고 있습니다.
         </p>
@@ -1202,7 +1280,7 @@
     
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/40.jpg">
+        <img class="img1" src="./img/40.jpg" alt="[그림 40] ＜트랜스미션 한글＞의 전송에 사용된 레이저 송신기가 설치된 망원경 ＜트랜스미션 한글＞의 전송에는 1550 nm의 적외선 레이저가 사용되었습니다. 레이저 통신은 차세대 우주 통신 기술로 주목받고 있습니다." width="3000" height="1688" style="width: 889px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1227,7 +1305,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3" src="./img/41.jpg">
+        <img class="img3" src="./img/41.jpg" alt="[그림 41] TMDS의 데이터 전송 방식 TMDS 인코딩 방식은 대용량 데이터를 압축 없이 실시간으로 전송하면서도 신호를 안정적으로 유지하고 오류에도 강하다는 장점을 지닙니다." width="3458" height="1292" style="width: 1071px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1255,8 +1333,8 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3" src="./img/42.jpg">
-        <img class="img3" src="./img/43.jpg">
+        <img class="img3" src="./img/42.jpg" alt="[그림 42] 데이터를 전송하는 1550 nm의 적외선 레이저는 우리 눈에는 보이지 않습니다. 사진에서 보이는 초록색 레이저는 목표 천체를 가리키는 보조 레이저입니다." width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
+        <img class="img3" src="./img/43.jpg" alt="[그림 43] 레이저 송신기가 지구에서 약 25광년 떨어진 별 '베가'를 향하고 있습니다." width="3000" height="1688" style="width: 711px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -1269,11 +1347,11 @@
 
     <div class="container">
       <div class="text-container">
-        <p class="text-large">3) 목표 천체</p>
+        <h3 class="text-large">3) 목표 천체</h3>
         <p>
           ＜트랜스미션 한글＞은 전송 장소에서 관측 가능한 여섯 개의 천체를 향해 전송되었습니다. 여기에는 지구와 유사한 외계 행성과 태양과 유사한 항성이 포함됩니다. 선정된 천체의 목록은 다음과 같습니다.
         </p>
-        <p class="text-medium">① 지구형 외계 행성을 지닌 50광년 이내의 별</p>
+        <h4 class="text-medium">① 지구형 외계 행성을 지닌 50광년 이내의 별</h4>
         <p>
           외계 생명을 찾기 위한 주요한 방법 중 하나는 바로 지구형 외계 행성을 찾는 것입니다. 우리가 아는 한, 지구는 이 우주에서 생명과 문명이 존재하는 유일한 곳이기 때문입니다. 물론 생명이 반드시 지구와 같은 환경에서만 존재하리라고 단정할 수는 없습니다. 하지만 알려진 유일한 사례에 기댈 수밖에 없기 때문에, ＜트랜스미션 한글＞은 우선 이러한 생명체 거주 가능 영역에 외계 행성을 둔 항성 두 곳을 다음과 같이 선정했습니다. 
         </p>
@@ -1287,7 +1365,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/44.jpg">
+        <img class="img1" src="./img/44.jpg" alt="[그림 44] 태양계와 트라피스트-1 항성계의 비교 트라피스트-1을 공전하는 7개의 행성 중 트라피스트-1 e, f, g가 생명체 거주 가능 영역에 위치해 있습니다." width="5295" height="2978" style="width: 889px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1313,7 +1391,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/45.jpg">
+        <img class="img1" src="./img/45.jpg" alt="[그림 45] 울프 1069 항성계와 프록시마 센타우리, 트라피스트-1 항성계의 비교 지구와 유사한 크기의 행성인 울프 1069 b가 생명체 거주 가능 영역에 위치해 있습니다." width="682" height="928" style="width: 367px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1329,7 +1407,7 @@
     
     <div class="container">
       <div class="text-container">  
-        <p class="text-medium">② 아레시보 메시지 50주년 기념</p>
+        <h4 class="text-medium">② 아레시보 메시지 50주년 기념</h4>
         <p>
           ＜아레시보 메시지＞,＜보이저 골든 레코드＞ 그리고 ＜틴에이지 메시지＞와 같은 우주 메시지들 그리고 칼 세이건과 알렉산더 자이체프와 같은 천문학자들이 존재하지 않았다면 ＜트랜스미션 한글＞도 존재하지 못했을 것입니다. 이에 ＜트랜스미션 한글＞은 ＜아레시보 메시지＞의 50주년을 맞이하여 메티를 개척한 우주 메시지와 천문학자들을 기리기 위해 다음과 같이 세 개의 천체를 선정하였습니다.
           <br><br>
@@ -1342,7 +1420,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/46.jpg">
+        <img class="img1" src="./img/46.jpg" alt="[그림 46] 약 30만 개의 별로 이루어진 메시에 13 1974년에 인류 최초의 현대식 우주 메시지인 ＜아레시보 메시지＞가 메시에 13을 향해 전송되었습니다." width="1695" height="1168" style="width: 726px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1371,7 +1449,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/47.jpg">
+        <img class="img1" src="./img/47.jpg" alt="[그림 47] 지구에서 약 25광년 떨어진 청백색 주계열성인 베가 베가는 칼 세이건의 소설과 이를 원작으로 하는 영화 ＜콘택트＞에 등장한 외계 지성체의 별입니다." width="2971" height="2971" style="width: 500px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1387,7 +1465,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img3" src="./img/48.jpg">
+        <img class="img3" src="./img/48.jpg" alt="[그림 48] 영화 ＜콘택트＞에 등장하는 외계 지성체는 ‘우주의 공허함을 견딜 수 있는 유일한 것은 서로’라고 말합니다." width="1920" height="800" style="width: 960px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-left">
@@ -1411,7 +1489,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/49.jpg">
+        <img class="img1" src="./img/49.jpg" alt="[그림 49] 태양과 유사한 두 별과 하나의 적색 왜성으로 이루어진 삼중성계인 백조자리 16 1999년에 태양과 유사한 별인 백조자리 16 A를 향해 우주 메시지 ＜코스믹 콜＞이 전송되었습니다." width="2000" height="1500" style="width: 667px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1427,7 +1505,7 @@
   
     <div class="container">
       <div class="text-container">        
-        <p class="text-medium">③ 한글 이름이 붙은 별과 외계 행성</p>
+        <h4 class="text-medium">③ 한글 이름이 붙은 별과 외계 행성</h4>
         <p>
           <span class="highlight">백두(Baekdu, 8 Ursae Minoris)와 한라(Halla, 8 Ursae Minoris b)</span>
           <br>
@@ -1440,7 +1518,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/50.jpg">
+        <img class="img1" src="./img/50.jpg" alt="[그림 50] 백두와 한라는 각각 한글 이름이 붙은 별과 외계 행성입니다." width="1920" height="1071" style="width: 896px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1450,7 +1528,7 @@
       </div>
     </div>
     
-    <p class="title1">6. 역경을 넘어 별을 향하여</p>
+    <h2 class="title1">6. 역경을 넘어 별을 향하여</h2>
     <div class="container">
       <div class="text-container"> 
         <p>
@@ -1467,7 +1545,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/51.jpg">
+        <img class="img1" src="./img/51.jpg" alt="[그림 51] 메시지 전송 테스트 중 촬영한 언해피의 기념 사진 언해피는 우리 인간의 삶과 존재의 의미를 우주와 연결할 수 있기를 바라고 있습니다. 그리고 언젠가 우주의 모든 존재가 서로의 존재를 알고 함께 연결된 미래를 꿈꿉니다." width="3000" height="1688" style="width: 889px" loading="lazy" decoding="async">
       </div>
       <div class="text-container">
         <p class="font-center">
@@ -1480,7 +1558,7 @@
       </div>
     </div>
       
-    <p class="title1">7. 프로젝트 참여자</p>
+    <h2 class="title1">7. 프로젝트 참여자</h2>
     <div class="container">
       <div class="text-container"> 
         <p>
@@ -1525,7 +1603,7 @@
   
     <div class="container">
       <div class="image-container">
-        <img class="img1" src="./img/52.jpg">
+        <img class="img1" src="./img/52.jpg" alt="[그림 52] 프로젝트 ＜트랜스미션 한글＞의 멤버 결성 후 첫 모임 백창현, 강원석, 언해피, 이강환, 박순창은 관측소에 모여 송신기가 설치되기 전 첫 기념사진을 촬영했습니다." width="2944" height="2208" style="width: 667px" loading="lazy" decoding="async">
         <div class="text-container">
           <p class="font-center">
             [그림 52] 프로젝트 ＜트랜스미션 한글＞의 멤버 결성 후 첫 모임
@@ -1536,7 +1614,7 @@
       </div>
     </div>
     
-    <p class="title1">8. 기록 영상, 언론 보도, 생중계, 인터뷰</p>
+    <h2 class="title1">8. 기록 영상, 언론 보도, 생중계, 인터뷰</h2>
     <div class="container">
       <div class="text-container"> 
         <p>
